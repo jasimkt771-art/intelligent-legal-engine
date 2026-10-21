@@ -126,22 +126,24 @@ def check_exact_cache(redis_client, query):
         raise
 
 
-def extract_article_number(query):
+def extract_article_numbers(query):
     try:
         if not isinstance(query, str):
             raise TypeError("Query must be a string.")
 
-        match = re.search(r"\bArticle\s+(\d+[A-Za-z]*)\b", query, re.IGNORECASE)
+        matches = re.findall(
+            r"\bArticles?\s+(\d+[A-Za-z]*)\b",
+            query,
+            re.IGNORECASE
+        )
 
-        if match:
-            return match.group(1).lower()
-
-        return None
+        return {number.lower() for number in matches}
 
     except TypeError as e:
         print(
-            f"Invalid query for article extraction"
-            f"(extract_article_number[cache.py]): \n{e}"
+            "Invalid query for article extraction "
+            "(extract_article_numbers[cache.py]):\n"
+            f"{e}"
         )
         raise
 
@@ -155,9 +157,14 @@ def check_semantic_cache(cache_index, query):
             print("Semantic cache unavailable. Skipping semantic cache check.")
             return None
 
-        vector = embed_query(query)
+        query_articles = extract_article_numbers(query)
 
-        results = cache_index.query(vector=vector, top_k=1, include_metadata=True)
+        vector = embed_query(query)
+        results = cache_index.query(
+            vector=vector,
+            top_k=1,
+            include_metadata=True
+        )
 
         if results.matches:
             match = results.matches[0]
@@ -168,24 +175,24 @@ def check_semantic_cache(cache_index, query):
                 cached_response = match.metadata["response"]
 
             except KeyError as e:
-                print(f"Missing required semantic cache field: \n{e}")
+                print(f"Missing required semantic cache field:\n{e}")
                 raise
 
-            query_article = extract_article_number(query)
-            cached_article = extract_article_number(cached_query)
+            cached_articles = extract_article_numbers(cached_query)
 
             print("\nQuery:", query)
             print("\nCached Query:\n", cached_query)
             print("\nSemantic score:", score)
-            print("Semantic Threshold: ", SEMANTIC_CACHE_THRESHOLD)
-            print("Query article:", query_article)
-            print("Cached article:", cached_article)
+            print("Semantic Threshold:", SEMANTIC_CACHE_THRESHOLD)
+            print("Query articles:", query_articles)
+            print("Cached articles:", cached_articles)
 
-            # Prevent semantically similar queries about different Articles
-            # from returning the wrong cached response.
-            if query_article and cached_article:
-                if query_article != cached_article:
-                    return None
+            # If either query mentions Articles, require both queries
+            # to mention exactly the same set of Articles.
+            if query_articles != cached_articles and (
+                query_articles or cached_articles
+            ):
+                return None
 
             if score >= SEMANTIC_CACHE_THRESHOLD:
                 return cached_response
@@ -193,11 +200,11 @@ def check_semantic_cache(cache_index, query):
         return None
 
     except TypeError as e:
-        print("Invalid Query(check_semantic_cache[cache.py]): \n", e)
+        print("Invalid query (check_semantic_cache[cache.py]):\n", e)
         raise
 
     except Exception as e:
-        print(f"Error checking semantic cache(check_semantic_cache[cache.py]): \n{e}")
+        print(f"Error checking semantic cache (cache.py):\n{e}")
         return None
 
 
