@@ -1,5 +1,5 @@
 import re
-import uuid
+import hashlib
 
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
@@ -133,18 +133,28 @@ def upsert_to_pinecone(hybrid_vectors):
         records = []
 
         for item in hybrid_vectors:
+            # Generate a deterministic ID from the Article text.
+            article_id = hashlib.sha256(
+                item["text"].encode("utf-8")
+            ).hexdigest()
+
             records.append(
                 {
-                    "id": str(uuid.uuid4()),
+                    "id": article_id,
                     "values": item["dense_vector"],
                     "sparse_values": item["sparse_vector"],
                     "metadata": {"text": item["text"]},
                 }
             )
 
-        index.upsert(vectors=records)
+        # Upload in batches of 100.
+        batch_size = 100
 
-        print(f"Successfully uploaded {len(records)} records.")
+        for start in range(0, len(records), batch_size):
+            batch = records[start:start + batch_size]
+            index.upsert(vectors=batch)
+
+        print(f"Successfully upserted {len(records)} records.")
 
         return True
 

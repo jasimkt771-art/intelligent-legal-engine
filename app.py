@@ -1,30 +1,53 @@
+
 import streamlit as st
 import uuid
-import supabase
 
 from retrieval import get_context
-from memory import get_memory, fetch_session_messages, get_recent_sessions, save_turn
+from memory import (
+    get_memory,
+    fetch_session_messages,
+    get_recent_sessions,
+    save_turn,
+)
 from cache import connect_to_cache, check_cache, save_to_cache
 from llm import generate_response
 
+from auth import (
+    initialize_auth,
+    get_current_user,
+    render_auth_page,
+    sign_out,
+)
+
 
 # Main Streamlit application.
-# Handles the user interface, conversation flow, memory, caching, retrieval, and LLM response generation.
+# Handles authentication, chat interface, memory, caching,
+# retrieval, and LLM response generation.
 
 
 def initialize_connections():
+    """
+    Initialize Redis and Pinecone connections.
+    """
     try:
         redis_client, cache_index = connect_to_cache()
         return redis_client, cache_index
+
     except Exception as e:
-        print("\nConnection error(initialize_connections[app.py]):\n", e)
+        print(
+            f"Connection error "
+            f"(initialize_connections[app.py]):\n{e}"
+        )
         raise
 
 
 def load_chat_history(session_id):
+    """
+    Display all previous messages from the selected conversation.
+    """
     try:
         if not isinstance(session_id, str):
-            raise TypeError("Session id must be a string.")
+            raise TypeError("Session ID must be a string.")
 
         history = fetch_session_messages(session_id)
 
@@ -38,26 +61,26 @@ def load_chat_history(session_id):
             with st.chat_message("assistant"):
                 st.write(turn["bot_response"])
 
-    except TypeError as e:
-        print("\nInvalid input(load_chat_history[app.py]):\n", e)
-        raise
-
-    except KeyError as e:
+    except (TypeError, KeyError) as e:
         print(
-            "\nMissing required field in chat history(load_chat_history[app.py]):\n", e
+            f"Invalid chat history "
+            f"(load_chat_history[app.py]):\n{e}"
         )
         raise
 
     except Exception as e:
-        print("\nError loading chat history(load_chat_history[app.py]):\n", e)
+        print(
+            f"Error loading chat history "
+            f"(load_chat_history[app.py]):\n{e}"
+        )
+        raise
 
 
 def build_retrieval_query(query, history):
     """
-    Builds a retrieval query using the latest conversation
-    and the current user query.
+    Build a retrieval query using the current question
+    and recent conversation history.
     """
-
     if not isinstance(query, str):
         raise TypeError("Query must be a string.")
 
@@ -78,12 +101,16 @@ def build_retrieval_query(query, history):
 
     for i in range(len(message_starts)):
         start = message_starts[i]
-        end = message_starts[i + 1] if i + 1 < len(message_starts) else len(lines)
+        end = (
+            message_starts[i + 1]
+            if i + 1 < len(message_starts)
+            else len(lines)
+        )
+
         messages.append("\n".join(lines[start:end]).strip())
 
-    # Keep the previous 3 conversation exchanges (up to 6 messages).
+    # Keep the previous three exchanges (up to six messages).
     recent_messages = messages[-6:]
-
     recent_history = "\n\n".join(recent_messages)
 
     retrieval_query = f"""
@@ -94,90 +121,109 @@ Current User Question:
 {query}
     """.strip()
 
-    print("\n====Current Retrieval Query=====\n\n", retrieval_query)
+    print("\n==== Current Retrieval Query ====\n\n", retrieval_query)
 
     return retrieval_query
 
 
 def process_query(query, session_id, redis_client, cache_index):
+    """
+    Process a legal question through cache, memory, retrieval,
+    and LLM generation.
+    """
     try:
         if not isinstance(query, str):
             raise TypeError("Query must be a string.")
 
         if not isinstance(session_id, str):
-            raise TypeError("Session id must be a string.")
+            raise TypeError("Session ID must be a string.")
 
-        history = get_memory(session_id)
-
-        # Follow-up queries bypass the global cache because their meaning depends on conversation history.
+        # First, check whether a similar answer is already cached.
         response = check_cache(redis_client, cache_index, query)
 
         if response:
-            print(f"\nCached\nQuery:\n{query}\n\nWITH\n\nResponse:\n{response}\n\n")
-            print(f'Saving response to database chat_history with session_id: {session_id}')
+            print(
+                f"\nCached\nQuery:\n{query}"
+                f"\n\nWITH\n\nResponse:\n{response}\n"
+            )
+
+            # Save the cached answer to the current user's conversation.
             save_turn(session_id, query, response)
+
             return response
 
-        # Add the previous conversation to the retrieval query so references like "that" can be resolved.
+        # Retrieve conversation history for the LLM.
+        history = get_memory(session_id)
+
         retrieval_query = build_retrieval_query(query, history)
 
+        # Retrieve relevant legal document sections.
         contexts = get_context(retrieval_query)
 
         print("\nResponse is from LLM\n")
 
-        # Generate the answer and classification in one LLM call.
+        # Generate the answer and follow-up classification.
         llm_result, attempts = generate_response(
             retrieval_query,
             contexts,
             history,
         )
 
-        # Extract the user-facing answer.
         response = llm_result["answer"]
-
-        # Extract the LLM-generated classification.
-        llm_is_follow_up = llm_result["is_follow_up"]
-
-        # Combine both classifications for the final decision.
-        is_follow_up = llm_is_follow_up
+        is_follow_up = llm_result["is_follow_up"]
 
         print(f"Final follow-up classification: {is_follow_up}\n")
 
-        try:
-            save_turn(session_id, query, response)
-            print(
-                f"Saved\nQuery:\n{query}\n\nAND\n\nResponse:\n{response}\n\nTo database chat_history with session_id: {session_id}\n"
-            )
+        # Save the answer to the authenticated user's conversation.
+        # If this fails, propagate the error instead of silently
+        # continuing as though the conversation was saved.
+        save_turn(session_id, query, response)
 
+        print(
+            f"Saved \nQuery: {query} \nAND\n Response: {response} \nto chat_history "
+            f"for session_id: {session_id}\n"
+        )
+
+        # Cache only independent questions.
+        # Cache failure must not prevent displaying the generated answer.
+        if not is_follow_up:
             try:
-                if not is_follow_up:
-                    print("\nQuery is not a follow-up\nSaving to cache\n")
-                    save_to_cache(redis_client, cache_index, query, response)
-                else:
-                    # Avoid caching follow-ups because their meaning depends on conversation history.
-                    print("\nQuery is a follow-up, so its not being saved to cache\n")
+                print("\nQuery is not a follow-up. Saving to cache.\n")
 
-                print(f'Total no of attempts: {attempts}\n')
+                save_to_cache(
+                    redis_client,
+                    cache_index,
+                    query,
+                    response,
+                )
 
             except Exception as e:
                 print(
-                    f"Cache unavailable, response will not be saved to cache(process_query[app.py]):\n{e}"
+                    f"Cache unavailable; response was not cached "
+                    f"(process_query[app.py]):\n{e}"
                 )
 
-        except supabase.SupabaseException as e:
+        else:
             print(
-                f"Supabase unavailable, response will not be saved to memory or cache(process_query[app.py]):\n{e}"
+                "\nQuery is a follow-up, so it is not being cached.\n"
             )
 
-        print()
+        print(f"Total number of attempts: {attempts}\n")
+
         return response
 
     except Exception as e:
-        print(f"Error generating response(process_query[app.py]):\n{e}")
+        print(
+            f"Error generating response "
+            f"(process_query[app.py]):\n{e}"
+        )
         raise
 
 
 def render_sidebar():
+    """
+    Display previous conversations and the logout button.
+    """
     selected_session = None
     new_chat_clicked = False
 
@@ -190,7 +236,8 @@ def render_sidebar():
         st.divider()
 
         st.markdown(
-            "<h2 style='margin-top: -25px; margin-bottom: 20px; font-size: 28px;'>Previous Chats</h2>",
+            "<h2 style='margin-top: -25px; margin-bottom: 20px; "
+            "font-size: 28px;'>Previous Chats</h2>",
             unsafe_allow_html=True,
         )
 
@@ -202,75 +249,139 @@ def render_sidebar():
                 first_query = session["first_query"]
 
                 if st.button(
-                    first_query, key=f"chat_{session_id}", use_container_width=True
+                    first_query,
+                    key=f"chat_{session_id}",
+                    use_container_width=True,
                 ):
                     selected_session = session_id
 
         except Exception as e:
-            print(f"\nError loading recent chats(render_sidebar[app.py]):\n{e}")
+            print(
+                f"Error loading recent chats "
+                f"(render_sidebar[app.py]):\n{e}"
+            )
             st.error("Could not load previous chats.")
+
+        st.divider()
+
+        # Log out the authenticated user.
+        if st.button("Logout", use_container_width=True):
+            sign_out()
+
+            # Start with a fresh conversation after logout.
+            st.session_state.pop("session_id", None)
+
+            st.rerun()
 
     return new_chat_clicked, selected_session
 
 
+def render_chat_application(user):
+    """
+    Display the authenticated user's legal chat application.
+    """
+    st.title("⚖️ Intelligent Legal Engine")
+
+    redis_client, cache_index = initialize_connections()
+
+    # Create a new conversation ID if one does not exist.
+    if "session_id" not in st.session_state:
+        st.session_state.session_id = str(uuid.uuid4())
+
+        print("\n======= New Conversation ======")
+        print("New Session ID:", st.session_state.session_id)
+
+    new_chat_clicked, selected_session = render_sidebar()
+
+    if new_chat_clicked:
+        st.session_state.session_id = str(uuid.uuid4())
+
+        print("\n======= New Conversation (Button) ======")
+        print("New Session ID:", st.session_state.session_id)
+
+        st.rerun()
+
+    elif selected_session:
+        st.session_state.session_id = selected_session
+
+        print("\n======= Session Selected ======")
+        print("Selected Session ID:", st.session_state.session_id)
+
+        st.rerun()
+
+    session_id = st.session_state.session_id
+
+    print("\n======= New Sub-Conversation ======")
+    print("Current Session ID:", session_id)
+
+    # Display previous messages from this conversation.
+    load_chat_history(session_id)
+
+    query = st.chat_input("Ask a legal question...")
+
+    if query:
+        with st.chat_message("user"):
+            st.write(query)
+
+        try:
+            response = process_query(
+                query,
+                session_id,
+                redis_client,
+                cache_index,
+            )
+
+        except Exception as e:
+            print(
+                f"Query processing failed "
+                f"(render_chat_application[app.py]):\n{e}"
+            )
+
+            st.error(
+                "Something went wrong while processing your question. "
+                "Please try again."
+            )
+            return
+
+        with st.chat_message("assistant"):
+            st.write(response)
+
+
 def main():
+    """
+    Run the application after verifying user authentication.
+    """
     try:
         st.set_page_config(
-            page_title="Intelligent Legal Engine", page_icon="⚖️", layout="wide"
+            page_title="Intelligent Legal Engine",
+            page_icon="⚖️",
+            layout="wide",
         )
-        st.title("⚖️ Intelligent Legal Engine")
 
-        redis_client, cache_index = initialize_connections()
+        # Initialize the authenticated Supabase connection.
+        initialize_auth()
 
-        if "session_id" not in st.session_state:
-            st.session_state.session_id = str(uuid.uuid4())
-            print("\n=======New Conversation======")
-            print("New Session id:", st.session_state.session_id)
+        # Verify whether a user is currently logged in.
+        user = get_current_user()
 
-        new_chat_clicked, selected_session = render_sidebar()
+        if user is None:
+            # Unauthenticated users can only access login/register.
+            render_auth_page()
+            return
 
-        if new_chat_clicked:
-            st.session_state.session_id = str(uuid.uuid4())
-            print("\n=======New Conversation(Button)======")
-            print("New Session id:", st.session_state.session_id)
-            st.rerun()
-
-        elif selected_session:
-            st.session_state.session_id = selected_session
-            print("\n\n=======Session Selected======")
-            print("Selected Session id:", st.session_state.session_id)
-            st.rerun()
-
-        session_id = st.session_state.session_id
-
-        print("\n=======New Sub-Conversation======")
-        print("Current Session id:", session_id)
-
-        load_chat_history(session_id)
-
-        query = st.chat_input("Ask a legal question...")
-
-        if query:
-            with st.chat_message("user"):
-                st.write(query)
-
-            try:
-                response = process_query(query, session_id, redis_client, cache_index)
-
-            except Exception as e:
-                print(f"Query processing failed(main[app.py]):\n{e}")
-                st.error(
-                    "Something went wrong while processing your question. Please try again."
-                )
-                return
-
-            with st.chat_message("assistant"):
-                st.write(response)
+        # Display the chat application only for authenticated users.
+        render_chat_application(user)
 
     except Exception as e:
-        print(f"Application error(main[app.py]):\n{e}")
-        st.error("The application encountered an error. Please try again later.")
-        return
+        print(
+            f"Application error "
+            f"(main[app.py]):\n{e}"
+        )
+
+        st.error(
+            "The application encountered an error. "
+            "Please try again later."
+        )
 
 
 if __name__ == "__main__":
