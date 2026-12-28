@@ -1,0 +1,67 @@
+{
+  "experiment": "Stage 06 - Embedding Model Comparison",
+  "dataset_path": "C:\\Users\\hp\\OneDrive\\Desktop\\Project 6\\3. Implementation\\Evaluation\\stage_01_golden_evaluation_dataset\\golden_eval.jsonl",
+  "query_count": 60,
+  "corpus_pdf": "C:\\Users\\hp\\OneDrive\\Desktop\\Project 6\\3. Implementation\\Data\\Final Constitution2.pdf",
+  "corpus_document_count": 524,
+  "corpus_fingerprint": "b441c1f2fb44ca1973b4f956be4edaf43960530f615e23e558692902619e5508",
+  "top_k": 20,
+  "relevance_judge": "qwen3:0.6b",
+  "relevance_cache_entries_after_run": 3794,
+  "models": [
+    {
+      "name": "all-MiniLM-L6-v2",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "index_name": "legalengine-384",
+      "namespace": "minilm",
+      "dimension": 384
+    },
+    {
+      "name": "bge-small-en-v1.5",
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "index_name": "legalengine-384",
+      "namespace": "bge-small",
+      "dimension": 384
+    },
+    {
+      "name": "bge-base-en-v1.5",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "index_name": "legalengine-768",
+      "namespace": "bge-base",
+      "dimension": 768
+    },
+    {
+      "name": "e5-base-v2",
+      "model_id": "intfloat/e5-base-v2",
+      "index_name": "legalengine-768",
+      "namespace": "e5-base",
+      "dimension": 768
+    },
+    {
+      "name": "bge-large-en-v1.5",
+      "model_id": "BAAI/bge-large-en-v1.5",
+      "index_name": "legalengine-1024",
+      "namespace": "bge-large",
+      "dimension": 1024
+    },
+    {
+      "name": "e5-large-v2",
+      "model_id": "intfloat/e5-large-v2",
+      "index_name": "legalengine-1024",
+      "namespace": "e5-large",
+      "dimension": 1024
+    }
+  ],
+  "performance_metrics": [
+    "document_embedding_time_seconds",
+    "average_query_embedding_time_seconds",
+    "average_total_retrieval_time_seconds"
+  ],
+  "notes": [
+    "Baseline document embedding time is unavailable because its index already existed.",
+    "Document embedding time excludes model download/loading and Pinecone upload time.",
+    "Total retrieval time includes query embedding and Pinecone search.",
+    "Model warm-up runs are excluded from latency averages.",
+    "Relevance judging and scoring reuse the Stage 2 evaluator."
+  ]
+}

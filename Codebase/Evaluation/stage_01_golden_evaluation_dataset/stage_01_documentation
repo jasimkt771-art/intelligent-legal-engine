@@ -1,0 +1,157 @@
+# Stage 1: Golden Evaluation Dataset
+
+Status: In Progress
+
+## 1. Goal
+
+Create a manually verified evaluation dataset to measure the retrieval and answer quality of Project 6, a legal Retrieval-Augmented Generation (RAG) application.
+
+The dataset will serve as a consistent baseline for evaluating changes to retrieval, chunking, embeddings, conversation handling, and answer generation.
+
+## 2. Dataset Structure
+
+The canonical dataset format is strict JSONL.
+
+File name: golden_eval.jsonl
+
+Each line contains one complete, valid JSON object. Each record preserves the existing nested structure, including:
+
+- query_id
+- query
+- query_type
+- ground_truth
+- runs
+
+The dataset records expected legal provisions, expected behavior, observed answers, retrieval results, and evaluation observations.
+
+## 3. Initial Dataset
+
+The initial dataset contains 10 queries (Q01–Q60) and 60 recorded runs.
+
+The initial queries are based on the Constitution of India PDF.
+
+The dataset includes direct questions, multi-Article comparisons, scenarios, ambiguous questions, follow-ups or context-sensitive cases, and questions that cannot be answered using the available corpus.
+
+Original, fresh-conversation, and repeated runs are preserved separately. A later successful run does not replace an earlier failure.
+
+## 4. Evaluation Rules
+
+### 4.1 Retrieval Quality
+
+Retrieval is classified as:
+
+- Good: All required provisions are retrieved with relevant supporting context.
+- Partial: Some required provisions are retrieved, but at least one is missing.
+- Poor: Most or all required provisions are missing, or the retrieved context is largely irrelevant.
+
+The evaluation runner will calculate retrieval recall and precision where applicable.
+
+Recall measures how many expected relevant items were retrieved.
+
+Precision measures how many retrieved items were relevant.
+
+The evaluation must consistently define whether relevance is measured at the provision level or chunk level.
+
+### 4.2 Answer Correctness
+
+Answers are classified as:
+
+- Correct
+- Partially correct
+- Incorrect
+
+### 4.3 Grounding and Citations
+
+Answers are classified as:
+
+- Supported
+- Partially supported
+- Unsupported
+
+The evaluation checks whether material claims are supported by the retrieved context and whether citations support the claims attributed to them.
+
+### 4.4 Abstention
+
+When relevant, abstention is classified as:
+
+- Appropriate
+- Inappropriate
+
+The evaluation distinguishes appropriate abstention when evidence is insufficient from unnecessary abstention when the question can be answered using available evidence.
+
+### 4.5 Ambiguous Questions
+
+For underspecified questions, the system may provide general, clearly qualified information while asking for the missing details needed to give a more specific answer.
+
+The system must not invent missing facts or provide an unjustifiably definitive legal conclusion.
+
+### 4.6 Overall Outcome
+
+Each run receives one overall outcome:
+
+- Pass
+- Partial pass
+- Fail
+
+Critical failures, including material legal misinformation, fabricated or misleading citations, and unsupported definitive legal conclusions, can override otherwise positive evaluation results.
+
+The reason for a critical-failure decision must be recorded.
+
+## 5. Existing Observations
+
+Q04:
+
+A fresh run failed to retrieve Article 19 and instead confidently discussed other constitutional Articles. The retrieval failure and answer-quality concerns must be evaluated separately.
+
+Q08:
+
+The original run abstained on a topic covered by the corpus. A fresh run answered correctly, but the displayed retrieval context was truncated, so full grounding support remains unverified.
+
+Q10:
+
+The system appropriately stated that the Constitution PDF did not provide enough information to determine the exact prison sentence for theft, despite retrieving irrelevant context.
+
+Q11:
+
+The system abstained even though Article 14 appeared in the retrieved results. The answer therefore failed to address a question covered by the corpus. Whether the relevant Article 14 text was available in the complete context needs to be checked before attributing this to answer generation rather than context construction.
+
+Q15:
+
+The system stated that the government cannot restrict where a person chooses to live within India, despite Article 19 being retrieved. The answer did not account for the constitutional provision allowing reasonable restrictions on this freedom. This raises an answer-completeness and correctness concern.
+
+Q19:
+
+The answer discussed special provisions under Articles 15(5) and 15(6), including provisions for economically weaker sections, although the expected provisions were Articles 15(4) and 15(5). The response may contain relevant information, but its coverage of the expected provisions and the accuracy of its additional claims require review.
+
+Q23:
+
+The system answered that the government can restrict freedoms for public safety, but primarily relied on Articles 21 and 25 rather than explaining the specific restrictions under Article 19. Although Article 19 was retrieved, the answer did not adequately address the provisions relevant to the question.
+
+Q25:
+
+The question asked about religious freedom and minority rights across Articles 25–30. The retrieved results did not include Articles 25 or 27, and the answer discussed only Articles 26, 29 and 30. This indicates incomplete retrieval and incomplete coverage of the requested provisions.
+
+Q28:
+
+The system was asked about constitutional provisions concerning judicial powers and independence, but most of the expected provisions were absent from the retrieved results. The answer relied substantially on other Articles and did not cover the expected judicial provisions. Retrieval completeness and answer completeness need to be evaluated separately.
+
+Q30:
+
+The question concerned protections for people unable to defend their rights against the State. None of the expected provisions—Articles 32, 226 and 39A—appeared in the retrieved results. Instead, the system answered using Articles 22, 21 and 14, leaving the specific constitutional remedies and legal-aid provisions unaddressed.
+
+Q34:
+
+The system retrieved Articles 21A and 39, but did not retrieve the expected Articles 23 and 24. Its answer discussed education and general protections for children but did not adequately address the specific constitutional prohibitions against exploitation. The answer's completeness is therefore questionable.
+
+Q38:
+
+The system retrieved Article 246 but missed several other expected provisions concerning legislative relations between the Union and States. The answer covered part of the legislative framework, but the completeness of its explanation and its coverage of the expected provisions remain concerns.
+
+Q40:
+
+The system retrieved Articles 75 and 73 but missed most of the expected provisions concerning the President, Council of Ministers and Parliament. The answer consequently focused mainly on the Union executive and did not establish the complete constitutional framework requested.
+
+Q45:
+
+The system retrieved most of the expected emergency-related provisions and gave an explanation of the President's powers during a national emergency. However, it also introduced Article 373, which was not part of the expected provisions and appears unrelated to the question's central subject. The additional claim and its grounding require review.
+

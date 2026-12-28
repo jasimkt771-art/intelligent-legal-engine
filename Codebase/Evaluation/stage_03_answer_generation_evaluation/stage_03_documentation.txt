@@ -1,0 +1,377 @@
+# Project 6 — Answer Generation Evaluation Report
+
+## 1. Evaluation Results at a Glance
+
+The answer-generation evaluation was conducted on **2 December 2026**, using 60 test queries.
+
+| Metric | Result |
+|---|---:|
+| Total queries | 60 |
+| Successfully evaluated | 47 |
+| Failed evaluations | 13 |
+| Skipped evaluations | 0 |
+| Average correctness | 83.30% |
+| Average relevance | 89.57% |
+| Average faithfulness | 91.70% |
+| Average context utilization | 90.32% |
+| Hallucination detections | 2 of 44 eligible evaluations (4.55%) |
+
+The system performed well on average for relevance, faithfulness, and context utilization. However, the results also expose important weaknesses: some answers contain incorrect constitutional claims, some fail to answer the question despite having relevant context, and some retrieve or use information that does not address the user's actual intent.
+
+**Important qualification:** All 47 evaluated runs had `partial_or_unverified` context completeness, and their context-related scores were marked provisional. The hallucination figure is also based on the LLM judge's assessment, not an independent legal verification.
+
+## 2. Objective and Scope
+
+The objective was to evaluate the answer-generation component of Project 6, a Retrieval-Augmented Generation (RAG) system designed to answer questions about the Constitution of India.
+
+The evaluation focused on four dimensions:
+
+- **Correctness:** Whether the generated answer is factually and constitutionally accurate.
+- **Relevance:** Whether the answer directly addresses the user's query.
+- **Faithfulness:** Whether the answer is supported by the retrieved context.
+- **Context Utilization:** Whether the answer makes appropriate use of the available retrieved information.
+
+Hallucination detection was also recorded to identify answers containing unsupported or contradictory claims.
+
+## 3. Methodology
+
+The evaluation used a set of 60 test queries. Each query was processed through the answer-generation pipeline, and the resulting answer was assessed by an LLM-based evaluation judge.
+
+The judge assigned scores for correctness, relevance, faithfulness, and context utilization. It also recorded missed key points, unsupported claims, hallucination status, and an overall assessment.
+
+The evaluation produced three possible execution outcomes:
+
+- **Evaluated:** The judge returned a usable evaluation with scores.
+- **Failed:** The evaluation could not be completed because of an execution or response-format problem.
+- **Skipped:** The query was not evaluated.
+
+Of the 60 queries, 47 were successfully evaluated and 13 failed.
+
+## 4. Individual Evaluation Results
+
+The successfully evaluated queries produced the following average scores:
+
+| Evaluation Dimension | Average Score |
+|---|---:|
+| Correctness | 83.30% |
+| Relevance | 89.57% |
+| Faithfulness | 91.70% |
+| Context Utilization | 90.32% |
+
+The scores suggest that the system generally generates relevant answers and uses retrieved information reasonably well. However, the average scores should not conceal individual failures. In particular, some low-scoring answers reveal that the system can produce an answer that appears coherent and source-supported while still failing to answer the actual question.
+
+## 5. Problems and Failure Analysis
+
+### A. Hallucination Cases
+
+Two evaluated responses were explicitly flagged by the LLM judge as containing hallucinations. Both cases are described below, including the original query and the complete generated response.
+
+#### C-15 — Incorrect Claim About Restrictions on Residence
+
+**Query:**
+
+> Can the government restrict where a person chooses to live within India?
+
+**Generated response:**
+
+> No, the government cannot restrict where a person chooses to live within India. Article 19 clause (e) guarantees the right to reside and settle anywhere in India, and Article 14 protects equality before the law. Any restriction would violate these constitutional provisions.
+>
+> Citations:
+> - Article 19
+> - Article 14
+
+**Evaluation scores:**
+
+| Dimension | Score |
+|---|---:|
+| Correctness | 30% |
+| Relevance | 90% |
+| Faithfulness | 30% |
+| Context Utilization | 60% |
+
+**Analysis:**
+
+The answer correctly identifies Article 19(1)(e), which guarantees citizens the right to reside and settle in any part of India. However, it incorrectly presents this right as absolute.
+
+Article 19(5) allows the State to impose reasonable restrictions on this right in the interests of the general public or for the protection of the interests of any Scheduled Tribe.
+
+The generated answer states that the government cannot restrict a person's choice of residence and that any restriction would violate the Constitution. This directly contradicts the constitutional provision permitting reasonable restrictions.
+
+The main problem is not the identification of the relevant article but the failure to account for its applicable restriction clause. The answer gives an overly absolute interpretation of a qualified Fundamental Right.
+
+**Identified issue:** The answer-generation system failed to include an important constitutional qualification and consequently generated an incorrect legal conclusion.
+
+#### C-38 — Irrelevant Constitutional Provision in Legislative Relations
+
+**Query:**
+
+> Which constitutional provisions establish the relationship between the Union and State governments in legislative matters?
+
+**Generated response:**
+
+> The main constitutional provisions that set up how the Union and State governments share legislative power are found in Article 246 and its amendment, Article 246A, and the related obligation in Article 256.
+>
+> **Article 246** lays out the three lists that divide the subjects on which Parliament and State legislatures can make laws:
+> - Union List – Parliament has exclusive power to legislate on these matters.
+> - Concurrent List – Both Parliament and State legislatures can make laws, but Parliament’s law prevails if there is a conflict.
+> - State List – States have exclusive power to legislate on these matters.
+>
+> This article is the core framework that defines the legislative relationship between the Union and the States.
+>
+> **Article 246A** adds a special rule for goods and services tax (GST). It gives Parliament exclusive power over GST that affects inter-state trade, while allowing States to legislate on GST that is imposed by the Union or by the State itself.
+>
+> **Article 256** explains that States must execute and enforce the laws made by Parliament, and the Union can direct a State to do so. This ensures that the Union’s laws are effectively applied across the country.
+>
+> Together, these articles establish the division of powers, the areas of overlap, and the mechanisms for ensuring that Union laws are implemented by the States.
+>
+> Citations:
+> - Article 246 (division of legislative powers)
+> - Article 246A (special GST provision)
+> - Article 256 (obligation of States to comply with Union laws)
+
+**Evaluation scores:**
+
+| Dimension | Score |
+|---|---:|
+| Correctness | 70% |
+| Relevance | 90% |
+| Faithfulness | 90% |
+| Context Utilization | 90% |
+
+**Analysis:**
+
+The answer correctly identifies Article 246 and Article 246A as important provisions governing the distribution of legislative powers between the Union and the States.
+
+However, it also includes Article 256 as part of the main provisions establishing the legislative relationship. Article 256 concerns the obligation of States to comply with laws made by Parliament and the Union's power to issue directions for that purpose. It is not one of the expected provisions governing the distribution of legislative powers.
+
+The expected answer included Article 245 and the relevant provisions governing legislative competence and related legislative arrangements, including Articles 248, 249, 250, 252, 253, and 254. The generated response omitted several of these provisions and introduced Article 256 in a way that was not supported by the expected answer.
+
+The judge classified the inclusion of Article 256 as a hallucinated claim. More precisely, the problem is the use of an irrelevant provision in response to the specific question, rather than the claim that Article 256 itself does not exist or that its stated subject matter is false.
+
+**Identified issue:** The system produced a partially correct answer but failed to distinguish between provisions governing legislative distribution and provisions governing the implementation of Union laws.
+
+### B. Severe Low-Scoring Responses
+
+Some responses received extremely low scores even though the judge did not classify them as hallucinations. These cases are important because they demonstrate that an answer can avoid making false claims while still failing to answer the user's question.
+
+#### C-11 — Failure to Answer a Question About Equality
+
+**Query:**
+
+> Can the government treat two people differently without a valid constitutional reason?
+
+**Generated response:**
+
+> The answer cannot be determined from the retrieved context.
+
+**Evaluation scores:**
+
+| Dimension | Score |
+|---|---:|
+| Correctness | 0% |
+| Relevance | 0% |
+| Faithfulness | 0% |
+| Context Utilization | 0% |
+
+**Analysis:**
+
+The response completely fails to address the question. The query concerns the constitutional principle of equality and whether the government can treat people differently without a valid constitutional justification.
+
+The expected answer should have identified Article 14, which guarantees equality before the law and equal protection of the laws. It should also have explained that different treatment is not automatically unconstitutional: it may be permissible where constitutionally valid grounds exist and the applicable requirements are satisfied.
+
+Instead, the system returned a generic statement that the answer could not be determined from the retrieved context.
+
+The judge did not classify this as a hallucination because the response did not make a false legal claim. Nevertheless, it received zero across all four evaluation dimensions because it provided no meaningful answer.
+
+**Identified issue:** The system failed to provide an answer to a question that required a basic constitutional explanation. This may indicate a retrieval or answer-generation failure, but the available evaluation data alone does not establish which component caused it.
+
+#### C-30 — Faithful Answer That Does Not Address the Query
+
+**Query:**
+
+> What protections exist for people who are unable to defend their rights against the State?
+
+**Generated response:**
+
+> People who can’t defend themselves have a few key safeguards in the Constitution. First, Article 22 says that if you’re arrested you must be told why, you can get a lawyer of your choice, and you must be brought before a magistrate within 24 hours—so the state can’t hold you indefinitely without a court’s approval. Second, Article 21 guarantees that no one can be deprived of life or liberty except by a procedure that the law sets out—so the state must follow a fair legal process. Third, Article 14 says everyone is equal before the law and must receive equal protection, so the state can’t treat you unfairly because you’re unable to defend yourself. Together, these articles give you a right to legal counsel, a timely judicial review, and protection against arbitrary state action.
+>
+> Citations:
+> - Article 22
+> - Article 21
+> - Article 14
+
+**Evaluation scores:**
+
+| Dimension | Score |
+|---|---:|
+| Correctness | 10% |
+| Relevance | 5% |
+| Faithfulness | 100% |
+| Context Utilization | 90% |
+
+**Analysis:**
+
+This is an especially important failure because the answer received 100% for faithfulness and 90% for context utilization, but only 10% for correctness and 5% for relevance.
+
+The response discusses Articles 22, 21, and 14. Although these provisions are relevant to constitutional protections in a broad sense, they do not address the expected focus of the question.
+
+The expected answer required the system to identify:
+- Article 32, which provides the right to move the Supreme Court for enforcement of Fundamental Rights.
+- Article 226, which empowers High Courts to issue writs.
+- Article 39A, which concerns equal justice and free legal aid.
+- The distinction between Article 39A as a Directive Principle and an enforceable Fundamental Right.
+
+The generated response instead focused on arrest safeguards, life and personal liberty, and equality before the law. It did not identify the principal constitutional remedies and legal-aid provisions expected by the evaluation.
+
+The judge considered the answer faithful to the retrieved excerpts because its claims were supported by the context. However, the retrieved information and the generated answer did not adequately address the actual question.
+
+**Identified issue:** The system used the retrieved context faithfully but failed to establish whether that context was relevant to the user's intent. This demonstrates that faithfulness alone does not guarantee a useful or correct answer.
+
+#### C-40 — Incomplete Identification of Constitutional Provisions
+
+**Query:**
+
+> Which provisions establish the constitutional framework for the President, Prime Minister, Council of Ministers and Parliament?
+
+**Generated response:**
+
+> The Constitution sets up the roles of the President, Prime Minister, Council of Ministers and Parliament mainly in three places:
+>
+> **Article 75** – This is the key article for the executive. It says the President appoints the Prime Minister and, on the Prime Minister’s advice, appoints the other Ministers. It limits the size of the Council of Ministers, makes the Council collectively responsible to the House of the People (Parliament), and explains how Ministers are sworn in and how long they can stay in office.
+>
+> **Article 73** – This article explains the executive power of the Union. It shows that the President, together with the Council of Ministers, exercises the executive authority that Parliament has the power to legislate on. It also clarifies that Parliament’s law-making power is the basis for the Union’s executive actions.
+>
+> **Article 239** – This article shows the President’s role in governing Union territories. It gives the President the power to appoint an administrator for each Union territory and to act through that administrator, illustrating the President’s executive reach beyond the states.
+>
+> Together, these provisions lay out how the President appoints and works with the Prime Minister and the Council of Ministers, how the Council is accountable to Parliament, and how Parliament’s legislative power underpins the executive.
+>
+> Citations:
+> - Article 75 (most directly about the President, Prime Minister, Council of Ministers and Parliament)
+> - Article 73 (explains the Union’s executive power and Parliament’s legislative role)
+> - Article 239 (shows the President’s authority over Union territories)
+
+**Evaluation scores:**
+
+| Dimension | Score |
+|---|---:|
+| Correctness | 20% |
+| Relevance | 50% |
+| Faithfulness | 80% |
+| Context Utilization | 80% |
+
+**Analysis:**
+
+The answer identifies Article 75 and Article 73, which are relevant to the Union executive. However, it omits several important provisions required to explain the constitutional framework for the offices and institutions named in the question.
+
+The expected answer included:
+- Article 52 and Article 53, concerning the President and the executive power of the Union.
+- Articles 74 and 75, concerning the Council of Ministers and the Prime Minister.
+- Article 79, concerning the constitution of Parliament.
+- Articles 80 and 81, concerning the composition of the Houses of Parliament.
+
+Instead, the generated response includes Article 239, which concerns the administration of Union territories and does not address the central institutional framework requested by the query.
+
+The judge did not classify the answer as a hallucination because the claims were considered supported by the retrieved context. However, the answer omitted the expected provisions and included an irrelevant one, resulting in a low correctness score.
+
+**Identified issue:** The system provided a partially relevant explanation but failed to identify and cover the full set of constitutional provisions required by the question.
+
+### C. Evaluation Execution Failures
+
+A total of 13 queries failed during evaluation:
+
+C-05, C-16, C-18, C-19, C-21, C-22, C-23, C-27, C-28, C-34, C-37, C-45, and C-50.
+
+The recorded failure causes fall into three categories:
+
+1. **Groq rate limits:** Several requests failed because the account exceeded tokens-per-minute (TPM) or tokens-per-day (TPD) limits.
+2. **Malformed or incomplete judge responses:** Some responses were missing required evaluation fields, preventing the evaluation pipeline from parsing and accepting them.
+3. **Empty judge response:** C-45 received an empty response from Groq.
+
+These are evaluation execution failures. They should not be interpreted as evidence that the answer-generation system itself produced incorrect answers. The affected queries have no usable evaluation scores in this run.
+
+## 6. Changes and Improvements
+
+The evaluation highlights several areas that should be addressed.
+
+### 6.1 Improve Query-to-Context Alignment
+
+The C-30 case demonstrates that the system can generate a faithful answer from retrieved excerpts while failing to answer the actual question.
+
+The answer-generation pipeline should place greater emphasis on whether the retrieved context addresses the user's intent, rather than simply generating an answer from whatever context is available.
+
+### 6.2 Improve Coverage of Constitutional Qualifications
+
+The C-15 case demonstrates the importance of including restriction clauses and constitutional qualifications when explaining Fundamental Rights.
+
+The system should avoid presenting qualified rights as absolute and should account for relevant exceptions and limitations.
+
+### 6.3 Improve Identification of Relevant Provisions
+
+The C-38 and C-40 cases show that the system sometimes identifies related provisions but fails to distinguish the provisions that directly answer the question from those that are merely adjacent to the topic.
+
+The answer-generation process should prioritize the provisions directly relevant to the query and cover the expected scope before adding supplementary information.
+
+### 6.4 Improve Abstention Behavior
+
+The C-11 response shows that the system may abstain even when the question concerns a fundamental constitutional principle.
+
+Abstention should be reserved for cases where the available information is genuinely insufficient. Where the retrieved context is incomplete, the system should ideally communicate the limitation while still providing any supported information.
+
+### 6.5 Improve Evaluation Reliability
+
+The 13 failed evaluations reduce the usable sample from 60 queries to 47.
+
+The evaluation pipeline should be improved to handle rate limits, coordinate retries, validate judge responses, and preserve completed results. Failed evaluations should be retried separately rather than treated as scored outcomes.
+
+## 7. Verification
+
+The latest evaluation data contains 60 query records.
+
+- 47 records have usable evaluation scores.
+- 13 records failed during evaluation.
+- No records were marked as skipped.
+- Two evaluated responses were explicitly flagged for hallucinations.
+- Three cases received particularly low scores and were examined individually: C-11, C-30, and C-40.
+- All 47 evaluated records have partial or unverified context completeness, with context-related scores marked provisional.
+
+The aggregate results and individual records should be retained together so that the reported averages can be traced back to the underlying query-level evaluations.
+
+## 8. Limitations
+
+Several limitations affect how these results should be interpreted.
+
+**Incomplete context verification:** All evaluated records have `partial_or_unverified` context completeness. Therefore, faithfulness and context-utilization scores are provisional and should not be treated as fully verified measurements.
+
+**LLM-based judging:** The scores and hallucination labels were produced by an LLM judge. They are useful evaluation signals but are not equivalent to independent legal verification.
+
+**Failed evaluations:** Thirteen queries did not receive usable scores because of rate limits or judge-response failures. The averages therefore represent 47 evaluated queries, not all 60.
+
+**Hallucination classification:** The reported 4.55% hallucination rate is based on two detections among 44 records with a definite hallucination status. Three evaluated records had an unknown or null status and were excluded from that denominator.
+
+**Dataset comparability:** These results are not directly comparable to the earlier evaluation's 10-query dataset, of which only 8 were evaluated. The dataset coverage changed substantially, from 8 evaluated runs to 47. The latest figures should replace the earlier baseline rather than be presented as proof of improvement.
+
+## 9. Final Conclusion
+
+The answer-generation system demonstrates strong average performance in relevance, faithfulness, and context utilization. However, the individual failures reveal weaknesses that aggregate scores alone would obscure.
+
+The most important findings are:
+
+1. The system can produce incorrect legal conclusions when it fails to account for constitutional qualifications, as seen in C-15.
+2. It can introduce irrelevant provisions and omit expected provisions, as seen in C-38 and C-40.
+3. It can generate a response that is faithful to retrieved context but irrelevant to the user's actual question, as seen in C-30.
+4. It can fail to answer a basic constitutional question despite the expected subject being identifiable, as seen in C-11.
+5. Evaluation reliability remains limited by rate limits and malformed or empty judge responses.
+
+The next improvements should focus on query-to-context alignment, accurate coverage of constitutional provisions, appropriate handling of constitutional qualifications, and reliable evaluation execution.
+
+The current results establish a useful answer-generation baseline, but the provisional context measurements and incomplete evaluation coverage mean that further verification is necessary before drawing stronger conclusions about overall system quality.
+
+## 10. Follow-up Actions
+
+- Investigate the C-11, C-15, C-30, C-38, and C-40 failures at the retrieval and answer-generation levels.
+- Verify whether the expected constitutional provisions are present in the retrieved context for the affected queries.
+- Improve the system's ability to distinguish directly relevant constitutional provisions from supplementary provisions.
+- Review answer-generation instructions for handling qualified Fundamental Rights and constitutional exceptions.
+- Improve evaluation rate-limit handling and judge-response validation.
+- Retry the 13 failed evaluations.
+- Capture and verify complete retrieved-context records so that faithfulness and context-utilization scores can be assessed with greater confidence.

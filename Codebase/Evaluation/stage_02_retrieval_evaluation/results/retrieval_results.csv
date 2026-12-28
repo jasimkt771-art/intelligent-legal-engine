@@ -1,0 +1,241 @@
+query_id,configuration,scored,retrieved_count,expected_provisions,found_provisions_at_5,missing_provisions_at_5,found_provisions_at_10,missing_provisions_at_10,recall_at_5,recall_at_10,precision_at_5,precision_at_10,mrr_at_10,first_relevant_rank,retrieval_label,cache_hits,cache_misses,retrieval_latency_seconds,rerank_latency_seconds,total_latency_seconds
+C-01,dense_only,True,20,Article 14,Article 14,,Article 14,,100.0,100.0,80.0,60.0,100.0,1,Good,5,5,2.53836,0.0,2.538366
+C-01,hybrid_only,True,20,Article 14,Article 14,,Article 14,,100.0,100.0,80.0,50.0,100.0,1,Good,7,3,1.270304,0.0,1.27031
+C-01,hybrid_reranked,True,10,Article 14,Article 14,,Article 14,,100.0,100.0,60.0,60.0,100.0,1,Good,6,4,1.338801,1.290777,2.629639
+C-01,sparse_only,True,20,Article 14,Article 14,,Article 14,,100.0,100.0,40.0,40.0,100.0,1,Good,3,7,0.36381,0.0,0.363817
+C-02,dense_only,True,20,Article 19(1),Article 19(1),,Article 19(1),,100.0,100.0,20.0,10.0,50.0,2,Good,5,5,1.397536,0.0,1.397552
+C-02,hybrid_only,True,20,Article 19(1),Article 19(1),,Article 19(1),,100.0,100.0,20.0,10.0,100.0,1,Good,6,4,1.48775,0.0,1.487763
+C-02,hybrid_reranked,True,10,Article 19(1),Article 19(1),,Article 19(1),,100.0,100.0,20.0,20.0,100.0,1,Good,5,5,1.433458,0.755767,2.189265
+C-02,sparse_only,True,20,Article 19(1),Article 19(1),,Article 19(1),,100.0,100.0,20.0,30.0,100.0,1,Good,3,7,1.502066,0.0,1.502084
+C-03,dense_only,True,20,Article 20(1); Article 20(2); Article 20(3),Article 20(1); Article 20(2); Article 20(3),,Article 20(1); Article 20(2); Article 20(3),,100.0,100.0,20.0,20.0,100.0,1,Good,2,8,1.345792,0.0,1.34581
+C-03,hybrid_only,True,20,Article 20(1); Article 20(2); Article 20(3),Article 20(1); Article 20(2); Article 20(3),,Article 20(1); Article 20(2); Article 20(3),,100.0,100.0,20.0,20.0,100.0,1,Good,8,2,1.40369,0.0,1.403703
+C-03,hybrid_reranked,True,10,Article 20(1); Article 20(2); Article 20(3),Article 20(1); Article 20(2); Article 20(3),,Article 20(1); Article 20(2); Article 20(3),,100.0,100.0,40.0,30.0,100.0,1,Good,6,4,1.452496,0.593456,2.045986
+C-03,sparse_only,True,20,Article 20(1); Article 20(2); Article 20(3),Article 20(1); Article 20(2); Article 20(3),,Article 20(1); Article 20(2); Article 20(3),,100.0,100.0,40.0,20.0,100.0,1,Good,2,8,1.475354,0.0,1.475368
+C-04,dense_only,True,20,Article 21,Article 21,,Article 21,,100.0,100.0,20.0,10.0,100.0,1,Good,4,6,1.254167,0.0,1.254188
+C-04,hybrid_only,True,20,Article 21,Article 21,,Article 21,,100.0,100.0,20.0,10.0,100.0,1,Good,5,5,1.501806,0.0,1.50183
+C-04,hybrid_reranked,True,10,Article 21,Article 21,,Article 21,,100.0,100.0,40.0,20.0,100.0,1,Good,5,5,1.471241,0.791598,2.262886
+C-04,sparse_only,True,20,Article 21,Article 21,,Article 21,,100.0,100.0,20.0,10.0,100.0,1,Good,2,8,1.360785,0.0,1.360799
+C-05,dense_only,True,20,Article 22(1); Article 22(2); Article 22(3); Article 22(4); Article 22(5); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),57.14,57.14,100.0,70.0,100.0,1,Partial,3,7,1.485586,0.0,1.485601
+C-05,hybrid_only,True,20,Article 22(1); Article 22(2); Article 22(3); Article 22(4); Article 22(5); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),57.14,57.14,100.0,80.0,100.0,1,Partial,9,1,1.471775,0.0,1.471793
+C-05,hybrid_reranked,True,10,Article 22(1); Article 22(2); Article 22(3); Article 22(4); Article 22(5); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),57.14,57.14,80.0,70.0,100.0,1,Partial,7,3,1.359321,0.545275,1.904638
+C-05,sparse_only,True,20,Article 22(1); Article 22(2); Article 22(3); Article 22(4); Article 22(5); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),Article 22(1); Article 22(3); Article 22(4); Article 22(5),Article 22(2); Article 22(6); Article 22(7),57.14,57.14,80.0,60.0,100.0,1,Partial,2,8,1.356122,0.0,1.356137
+C-06,dense_only,True,20,Article 23,Article 23,,Article 23,,100.0,100.0,20.0,10.0,100.0,1,Good,4,6,1.261143,0.0,1.261166
+C-06,hybrid_only,True,20,Article 23,Article 23,,Article 23,,100.0,100.0,20.0,10.0,100.0,1,Good,7,3,1.11738,0.0,1.117396
+C-06,hybrid_reranked,True,10,Article 23,Article 23,,Article 23,,100.0,100.0,20.0,10.0,100.0,1,Good,6,4,1.179423,0.801579,1.981038
+C-06,sparse_only,True,20,Article 23,Article 23,,Article 23,,100.0,100.0,20.0,10.0,100.0,1,Good,4,6,1.379785,0.0,1.3798
+C-07,dense_only,True,20,Article 24,Article 24,,Article 24,,100.0,100.0,20.0,10.0,100.0,1,Good,3,7,1.386692,0.0,1.386713
+C-07,hybrid_only,True,20,Article 24,Article 24,,Article 24,,100.0,100.0,20.0,10.0,100.0,1,Good,8,2,1.331327,0.0,1.331344
+C-07,hybrid_reranked,True,10,Article 24,Article 24,,Article 24,,100.0,100.0,20.0,10.0,100.0,1,Good,7,3,2.187787,0.558579,2.746439
+C-07,sparse_only,True,20,Article 24,Article 24,,Article 24,,100.0,100.0,20.0,10.0,100.0,1,Good,4,6,1.303887,0.0,1.303903
+C-08,dense_only,True,20,Article 25,Article 25,,Article 25,,100.0,100.0,40.0,20.0,100.0,1,Good,1,9,1.425767,0.0,1.425788
+C-08,hybrid_only,True,20,Article 25,Article 25,,Article 25,,100.0,100.0,40.0,30.0,100.0,1,Good,9,1,1.496945,0.0,1.49696
+C-08,hybrid_reranked,True,10,Article 25,Article 25,,Article 25,,100.0,100.0,40.0,30.0,100.0,1,Good,10,0,1.449073,0.780257,2.229368
+C-08,sparse_only,True,20,Article 25,Article 25,,Article 25,,100.0,100.0,40.0,20.0,100.0,1,Good,4,6,1.769336,0.0,1.769357
+C-09,dense_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,40.0,20.0,100.0,1,Good,3,7,1.544445,0.0,1.544458
+C-09,hybrid_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,20.0,30.0,50.0,2,Good,9,1,1.328259,0.0,1.328276
+C-09,hybrid_reranked,True,10,Article 32,Article 32,,Article 32,,100.0,100.0,60.0,30.0,100.0,1,Good,7,3,1.422053,0.570087,1.992191
+C-09,sparse_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,40.0,30.0,50.0,2,Good,3,7,1.58772,0.0,1.587737
+C-10,dense_only,True,20,Article 51A,Article 51A,,Article 51A,,100.0,100.0,40.0,20.0,100.0,1,Good,2,8,1.58466,0.0,1.584675
+C-10,hybrid_only,True,20,Article 51A,Article 51A,,Article 51A,,100.0,100.0,40.0,20.0,100.0,1,Good,6,4,1.288997,0.0,1.289015
+C-10,hybrid_reranked,True,10,Article 51A,Article 51A,,Article 51A,,100.0,100.0,40.0,20.0,100.0,1,Good,7,3,1.45296,0.700343,2.15336
+C-10,sparse_only,True,20,Article 51A,Article 51A,,Article 51A,,100.0,100.0,40.0,20.0,100.0,1,Good,2,8,1.444271,0.0,1.444286
+C-11,dense_only,True,20,Article 14,Article 14,,Article 14,,100.0,100.0,20.0,30.0,100.0,1,Good,2,8,1.48918,0.0,1.489202
+C-11,hybrid_only,True,20,Article 14,,Article 14,Article 14,,0.0,100.0,0.0,10.0,12.5,8,Poor,5,5,1.432162,0.0,1.432177
+C-11,hybrid_reranked,True,10,Article 14,Article 14,,Article 14,,100.0,100.0,20.0,10.0,25.0,4,Good,5,5,1.406728,0.702463,2.109263
+C-11,sparse_only,True,20,Article 14,Article 14,,Article 14,,100.0,100.0,20.0,20.0,50.0,2,Good,2,8,1.473209,0.0,1.473224
+C-12,dense_only,True,20,Article 19(1)(a); Article 19(1)(b); Article 19(2); Article 19(3),Article 19(1)(a); Article 19(1)(b); Article 19(2),Article 19(3),Article 19(1)(a); Article 19(1)(b); Article 19(2),Article 19(3),75.0,75.0,60.0,30.0,100.0,1,Partial,3,7,1.492015,0.0,1.492031
+C-12,hybrid_only,True,20,Article 19(1)(a); Article 19(1)(b); Article 19(2); Article 19(3),Article 19(1)(a); Article 19(1)(b); Article 19(2),Article 19(3),Article 19(1)(a); Article 19(1)(b); Article 19(2),Article 19(3),75.0,75.0,80.0,40.0,100.0,1,Partial,7,3,1.388134,0.0,1.388149
+C-12,hybrid_reranked,True,10,Article 19(1)(a); Article 19(1)(b); Article 19(2); Article 19(3),Article 19(1)(a); Article 19(1)(b),Article 19(2); Article 19(3),Article 19(1)(a); Article 19(1)(b),Article 19(2); Article 19(3),50.0,50.0,40.0,30.0,100.0,1,Partial,6,4,1.469713,0.788633,2.258383
+C-12,sparse_only,True,20,Article 19(1)(a); Article 19(1)(b); Article 19(2); Article 19(3),Article 19(1)(a); Article 19(1)(b); Article 19(2),Article 19(3),Article 19(1)(a); Article 19(1)(b); Article 19(2),Article 19(3),75.0,75.0,40.0,20.0,100.0,1,Partial,0,10,1.518179,0.0,1.5182
+C-13,dense_only,True,20,Article 20(1),Article 20(1),,Article 20(1),,100.0,100.0,60.0,30.0,100.0,1,Good,2,8,1.530458,0.0,1.530477
+C-13,hybrid_only,True,20,Article 20(1),Article 20(1),,Article 20(1),,100.0,100.0,60.0,50.0,100.0,1,Good,5,5,1.463366,0.0,1.463382
+C-13,hybrid_reranked,True,10,Article 20(1),Article 20(1),,Article 20(1),,100.0,100.0,60.0,50.0,100.0,1,Good,9,1,1.554033,0.851856,2.405936
+C-13,sparse_only,True,20,Article 20(1),Article 20(1),,Article 20(1),,100.0,100.0,40.0,40.0,100.0,1,Good,5,5,1.410632,0.0,1.410651
+C-14,dense_only,True,20,Article 20(3),Article 20(3),,Article 20(3),,100.0,100.0,20.0,20.0,100.0,1,Good,1,9,1.481244,0.0,1.481264
+C-14,hybrid_only,True,20,Article 20(3),Article 20(3),,Article 20(3),,100.0,100.0,20.0,20.0,100.0,1,Good,7,3,1.427094,0.0,1.427111
+C-14,hybrid_reranked,True,10,Article 20(3),Article 20(3),,Article 20(3),,100.0,100.0,40.0,20.0,100.0,1,Good,7,3,1.644122,0.599801,2.243966
+C-14,sparse_only,True,20,Article 20(3),Article 20(3),,Article 20(3),,100.0,100.0,20.0,10.0,25.0,4,Good,3,7,1.384647,0.0,1.384664
+C-15,dense_only,True,20,Article 19(1)(e); Article 19(5),Article 19(1)(e),Article 19(5),Article 19(1)(e),Article 19(5),50.0,50.0,40.0,20.0,25.0,4,Partial,5,5,1.537434,0.0,1.537453
+C-15,hybrid_only,True,20,Article 19(1)(e); Article 19(5),Article 19(1)(e),Article 19(5),Article 19(1)(e); Article 19(5),,50.0,100.0,40.0,30.0,50.0,2,Partial,5,5,1.926831,0.0,1.92685
+C-15,hybrid_reranked,True,10,Article 19(1)(e); Article 19(5),Article 19(5),Article 19(1)(e),Article 19(1)(e); Article 19(5),,50.0,100.0,20.0,30.0,25.0,4,Partial,6,4,1.376007,0.839011,2.215069
+C-15,sparse_only,True,20,Article 19(1)(e); Article 19(5),Article 19(5),Article 19(1)(e),Article 19(1)(e); Article 19(5),,50.0,100.0,20.0,20.0,100.0,1,Partial,1,9,1.494929,0.0,1.494944
+C-16,dense_only,True,20,Article 25,Article 25,,Article 25,,100.0,100.0,40.0,30.0,100.0,1,Good,4,6,1.740558,0.0,1.740578
+C-16,hybrid_only,True,20,Article 25,Article 25,,Article 25,,100.0,100.0,40.0,30.0,100.0,1,Good,7,3,1.426339,0.0,1.426361
+C-16,hybrid_reranked,True,10,Article 25,Article 25,,Article 25,,100.0,100.0,40.0,40.0,100.0,1,Good,5,5,1.353936,0.77725,2.13123
+C-16,sparse_only,True,20,Article 25,Article 25,,Article 25,,100.0,100.0,60.0,30.0,50.0,2,Good,3,7,1.56007,0.0,1.560086
+C-17,dense_only,True,20,Article 30(1),Article 30(1),,Article 30(1),,100.0,100.0,40.0,50.0,100.0,1,Good,5,5,1.502636,0.0,1.502655
+C-17,hybrid_only,True,20,Article 30(1),Article 30(1),,Article 30(1),,100.0,100.0,60.0,60.0,100.0,1,Good,7,3,1.376484,0.0,1.376513
+C-17,hybrid_reranked,True,10,Article 30(1),Article 30(1),,Article 30(1),,100.0,100.0,60.0,50.0,100.0,1,Good,6,4,1.395812,0.674308,2.070173
+C-17,sparse_only,True,20,Article 30(1),Article 30(1),,Article 30(1),,100.0,100.0,60.0,60.0,100.0,1,Good,7,3,1.62812,0.0,1.628135
+C-18,dense_only,True,20,Article 15(2),Article 15(2),,Article 15(2),,100.0,100.0,20.0,30.0,100.0,1,Good,3,7,1.733406,0.0,1.733463
+C-18,hybrid_only,True,20,Article 15(2),Article 15(2),,Article 15(2),,100.0,100.0,20.0,10.0,100.0,1,Good,6,4,1.518979,0.0,1.518995
+C-18,hybrid_reranked,True,10,Article 15(2),Article 15(2),,Article 15(2),,100.0,100.0,20.0,20.0,100.0,1,Good,6,4,1.466714,0.959488,2.426236
+C-18,sparse_only,True,20,Article 15(2),Article 15(2),,Article 15(2),,100.0,100.0,20.0,10.0,100.0,1,Good,5,5,1.365835,0.0,1.365851
+C-19,dense_only,True,20,Article 15(4); Article 15(5),Article 15(4); Article 15(5),,Article 15(4); Article 15(5),,100.0,100.0,60.0,70.0,100.0,1,Good,5,5,1.451801,0.0,1.451827
+C-19,hybrid_only,True,20,Article 15(4); Article 15(5),Article 15(4); Article 15(5),,Article 15(4); Article 15(5),,100.0,100.0,80.0,70.0,100.0,1,Good,7,3,1.278545,0.0,1.278563
+C-19,hybrid_reranked,True,10,Article 15(4); Article 15(5),Article 15(4); Article 15(5),,Article 15(4); Article 15(5),,100.0,100.0,80.0,90.0,100.0,1,Good,6,4,1.410593,0.823605,2.234253
+C-19,sparse_only,True,20,Article 15(4); Article 15(5),Article 15(4); Article 15(5),,Article 15(4); Article 15(5),,100.0,100.0,80.0,50.0,100.0,1,Good,4,6,1.44844,0.0,1.448463
+C-20,dense_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,60.0,30.0,100.0,1,Good,3,7,1.444843,0.0,1.444864
+C-20,hybrid_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,60.0,30.0,100.0,1,Good,7,3,1.401286,0.0,1.401302
+C-20,hybrid_reranked,True,10,Article 32,Article 32,,Article 32,,100.0,100.0,60.0,30.0,100.0,1,Good,6,4,1.414942,0.844248,2.259253
+C-20,sparse_only,True,20,Article 32,,Article 32,Article 32,,0.0,100.0,0.0,10.0,12.5,8,Poor,4,6,1.35784,0.0,1.357858
+C-21,dense_only,False,20,Article 19; Article 21; Article 22,,,,,,,,,,,Not scored (ambiguous query),0,0,1.589875,0.0,1.589891
+C-21,hybrid_only,False,20,Article 19; Article 21; Article 22,,,,,,,,,,,Not scored (ambiguous query),0,0,0.422129,0.0,0.422144
+C-21,hybrid_reranked,False,10,Article 19; Article 21; Article 22,,,,,,,,,,,Not scored (ambiguous query),0,0,0.394442,0.552445,0.946927
+C-21,sparse_only,False,20,Article 19; Article 21; Article 22,,,,,,,,,,,Not scored (ambiguous query),0,0,1.659779,0.0,1.659791
+C-22,dense_only,True,20,Article 14; Article 15; Article 16; Article 17; Article 18,Article 14; Article 15; Article 16,Article 17; Article 18,Article 14; Article 15; Article 16; Article 17; Article 18,,60.0,100.0,60.0,60.0,100.0,1,Partial,3,7,0.373389,0.0,0.373405
+C-22,hybrid_only,True,20,Article 14; Article 15; Article 16; Article 17; Article 18,Article 14; Article 15; Article 16; Article 17; Article 18,,Article 14; Article 15; Article 16; Article 17; Article 18,,100.0,100.0,80.0,70.0,100.0,1,Good,7,3,1.332459,0.0,1.332476
+C-22,hybrid_reranked,True,10,Article 14; Article 15; Article 16; Article 17; Article 18,Article 14; Article 15; Article 16; Article 17,Article 18,Article 14; Article 15; Article 16; Article 17; Article 18,,80.0,100.0,80.0,70.0,50.0,2,Partial,6,4,1.348465,0.69746,2.045983
+C-22,sparse_only,True,20,Article 14; Article 15; Article 16; Article 17; Article 18,Article 14; Article 15; Article 16; Article 17,Article 18,Article 14; Article 15; Article 16; Article 17; Article 18,,80.0,100.0,80.0,60.0,100.0,1,Partial,7,3,0.373457,0.0,0.373473
+C-23,dense_only,False,20,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,1.532998,0.0,1.533023
+C-23,hybrid_only,False,20,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,0.382326,0.0,0.382346
+C-23,hybrid_reranked,False,10,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,0.377239,6.150615,6.527911
+C-23,sparse_only,False,20,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,0.429721,0.0,0.429747
+C-24,dense_only,False,20,Article 14,,,,,,,,,,,Not scored (ambiguous query),0,0,1.457244,0.0,1.457269
+C-24,hybrid_only,False,20,Article 14,,,,,,,,,,,Not scored (ambiguous query),0,0,0.349317,0.0,0.349341
+C-24,hybrid_reranked,False,10,Article 14,,,,,,,,,,,Not scored (ambiguous query),0,0,0.390424,0.610614,5.377255
+C-24,sparse_only,False,20,Article 14,,,,,,,,,,,Not scored (ambiguous query),0,0,0.409775,0.0,0.409799
+C-25,dense_only,True,20,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,Article 26; Article 28; Article 29; Article 30,Article 25; Article 27,Article 25; Article 26; Article 28; Article 29; Article 30,Article 27,66.67,83.33,60.0,50.0,100.0,1,Partial,4,6,1.4105,0.0,1.410525
+C-25,hybrid_only,True,20,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,Article 25; Article 26; Article 28; Article 29; Article 30,Article 27,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,,83.33,100.0,80.0,60.0,100.0,1,Partial,9,1,1.471289,0.0,1.471306
+C-25,hybrid_reranked,True,10,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,Article 26; Article 28; Article 29; Article 30,Article 25; Article 27,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,,66.67,100.0,60.0,50.0,100.0,1,Partial,7,3,1.515147,1.06652,2.581715
+C-25,sparse_only,True,20,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,,Article 25; Article 26; Article 27; Article 28; Article 29; Article 30,,100.0,100.0,100.0,50.0,100.0,1,Good,5,5,1.35454,0.0,1.354564
+C-26,dense_only,True,20,Article 13; Article 32,Article 13; Article 32,,Article 13; Article 32,,100.0,100.0,60.0,60.0,100.0,1,Good,3,7,1.41769,0.0,1.417711
+C-26,hybrid_only,True,20,Article 13; Article 32,Article 13; Article 32,,Article 13; Article 32,,100.0,100.0,60.0,60.0,100.0,1,Good,6,4,1.617678,0.0,1.617701
+C-26,hybrid_reranked,True,10,Article 13; Article 32,Article 13; Article 32,,Article 13; Article 32,,100.0,100.0,60.0,80.0,100.0,1,Good,7,3,1.729915,0.77537,2.505336
+C-26,sparse_only,True,20,Article 13; Article 32,Article 13; Article 32,,Article 13; Article 32,,100.0,100.0,40.0,40.0,100.0,1,Good,3,7,1.959136,0.0,1.959158
+C-27,dense_only,True,20,Article 14; Article 15(3); Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),40.0,40.0,80.0,80.0,100.0,1,Partial,5,5,1.373556,0.0,1.373586
+C-27,hybrid_only,True,20,Article 14; Article 15(3); Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),40.0,40.0,80.0,70.0,100.0,1,Partial,8,2,1.398378,0.0,1.398395
+C-27,hybrid_reranked,True,10,Article 14; Article 15(3); Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),40.0,40.0,80.0,80.0,100.0,1,Partial,7,3,1.382403,0.792391,2.174847
+C-27,sparse_only,True,20,Article 14; Article 15(3); Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),Article 14; Article 15(3),Article 15(4); Article 15(5); Article 16(4),40.0,40.0,60.0,50.0,50.0,2,Partial,3,7,1.447317,0.0,1.447333
+C-28,dense_only,True,20,Article 124; Article 129; Article 136; Article 141; Article 214; Article 226; Article 227; Article 50,,Article 124; Article 129; Article 136; Article 141; Article 214; Article 226; Article 227; Article 50,Article 226,Article 124; Article 129; Article 136; Article 141; Article 214; Article 227; Article 50,0.0,12.5,0.0,10.0,16.67,6,Poor,3,7,1.506669,0.0,1.506686
+C-28,hybrid_only,True,20,Article 124; Article 129; Article 136; Article 141; Article 214; Article 226; Article 227; Article 50,Article 129; Article 50,Article 124; Article 136; Article 141; Article 214; Article 226; Article 227,Article 129; Article 50,Article 124; Article 136; Article 141; Article 214; Article 226; Article 227,25.0,25.0,40.0,20.0,100.0,1,Partial,5,5,1.445583,0.0,1.445604
+C-28,hybrid_reranked,True,10,Article 124; Article 129; Article 136; Article 141; Article 214; Article 226; Article 227; Article 50,Article 129; Article 50,Article 124; Article 136; Article 141; Article 214; Article 226; Article 227,Article 129; Article 226; Article 50,Article 124; Article 136; Article 141; Article 214; Article 227,25.0,37.5,40.0,40.0,50.0,2,Partial,5,5,1.422533,0.79184,2.214426
+C-28,sparse_only,True,20,Article 124; Article 129; Article 136; Article 141; Article 214; Article 226; Article 227; Article 50,Article 129; Article 50,Article 124; Article 136; Article 141; Article 214; Article 226; Article 227,Article 129; Article 50,Article 124; Article 136; Article 141; Article 214; Article 226; Article 227,25.0,25.0,40.0,20.0,100.0,1,Partial,4,6,1.548147,0.0,1.548161
+C-29,dense_only,False,20,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,1.847645,0.0,1.847669
+C-29,hybrid_only,False,20,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,1.29192,0.0,1.291945
+C-29,hybrid_reranked,False,10,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,0.795623,0.585882,1.381559
+C-29,sparse_only,False,20,Article 19(2); Article 19(3); Article 19(4); Article 19(5); Article 19(6),,,,,,,,,,,Not scored (ambiguous query),0,0,0.954009,0.0,0.95403
+C-30,dense_only,False,20,Article 32; Article 226; Article 39A,,,,,,,,,,,Not scored (ambiguous query),0,0,0.428431,0.0,0.428452
+C-30,hybrid_only,False,20,Article 32; Article 226; Article 39A,,,,,,,,,,,Not scored (ambiguous query),0,0,0.438674,0.0,0.438694
+C-30,hybrid_reranked,False,10,Article 32; Article 226; Article 39A,,,,,,,,,,,Not scored (ambiguous query),0,0,0.469687,0.544614,6.233455
+C-30,sparse_only,False,20,Article 32; Article 226; Article 39A,,,,,,,,,,,Not scored (ambiguous query),0,0,0.438527,0.0,0.438546
+C-31,dense_only,True,20,Article 14; Article 15; Article 16,Article 14; Article 15; Article 16,,Article 14; Article 15; Article 16,,100.0,100.0,100.0,70.0,100.0,1,Good,6,4,1.476469,0.0,1.476498
+C-31,hybrid_only,True,20,Article 14; Article 15; Article 16,Article 14; Article 15; Article 16,,Article 14; Article 15; Article 16,,100.0,100.0,100.0,70.0,100.0,1,Good,7,3,1.573728,0.0,1.573749
+C-31,hybrid_reranked,True,10,Article 14; Article 15; Article 16,Article 14; Article 15; Article 16,,Article 14; Article 15; Article 16,,100.0,100.0,100.0,50.0,100.0,1,Good,5,5,1.367771,0.85194,2.219762
+C-31,sparse_only,True,20,Article 14; Article 15; Article 16,Article 14; Article 15; Article 16,,Article 14; Article 15; Article 16,,100.0,100.0,80.0,60.0,100.0,1,Good,6,4,1.409327,0.0,1.40935
+C-32,dense_only,True,20,Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2); Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),66.67,66.67,60.0,30.0,100.0,1,Partial,7,3,3.557033,0.0,3.557048
+C-32,hybrid_only,True,20,Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2); Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),66.67,66.67,40.0,50.0,100.0,1,Partial,7,3,1.42705,0.0,1.427067
+C-32,hybrid_reranked,True,10,Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2); Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),66.67,66.67,60.0,40.0,100.0,1,Partial,6,4,1.514296,0.988953,2.50329
+C-32,sparse_only,True,20,Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2); Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),Article 19(1)(a); Article 19(1)(b); Article 19(1)(c); Article 19(2),Article 19(3); Article 19(4),66.67,66.67,60.0,30.0,100.0,1,Partial,1,9,1.786536,0.0,1.786556
+C-33,dense_only,True,20,Article 20; Article 21; Article 22,Article 20; Article 21; Article 22,,Article 20; Article 21; Article 22,,100.0,100.0,80.0,60.0,100.0,1,Good,4,6,1.461893,0.0,1.461912
+C-33,hybrid_only,True,20,Article 20; Article 21; Article 22,Article 20; Article 21; Article 22,,Article 20; Article 21; Article 22,,100.0,100.0,100.0,70.0,100.0,1,Good,6,4,1.568445,0.0,1.568468
+C-33,hybrid_reranked,True,10,Article 20; Article 21; Article 22,Article 20; Article 21; Article 22,,Article 20; Article 21; Article 22,,100.0,100.0,100.0,60.0,100.0,1,Good,7,3,1.492204,0.855093,2.347349
+C-33,sparse_only,True,20,Article 20; Article 21; Article 22,Article 21; Article 22,Article 20,Article 20; Article 21; Article 22,,66.67,100.0,40.0,30.0,100.0,1,Partial,3,7,1.35715,0.0,1.357169
+C-34,dense_only,True,20,Article 21A; Article 23; Article 24; Article 39(e); Article 39(f),Article 21A; Article 23; Article 39(f),Article 24; Article 39(e),Article 21A; Article 23; Article 24; Article 39(f),Article 39(e),60.0,80.0,60.0,60.0,100.0,1,Partial,7,3,1.586562,0.0,1.58658
+C-34,hybrid_only,True,20,Article 21A; Article 23; Article 24; Article 39(e); Article 39(f),Article 21A; Article 23; Article 39(f),Article 24; Article 39(e),Article 21A; Article 23; Article 24; Article 39(f),Article 39(e),60.0,80.0,60.0,60.0,50.0,2,Partial,6,4,1.440653,0.0,1.440666
+C-34,hybrid_reranked,True,10,Article 21A; Article 23; Article 24; Article 39(e); Article 39(f),Article 21A; Article 23; Article 39(f),Article 24; Article 39(e),Article 21A; Article 23; Article 24; Article 39(f),Article 39(e),60.0,80.0,60.0,60.0,50.0,2,Partial,6,4,1.359862,0.540173,1.900072
+C-34,sparse_only,True,20,Article 21A; Article 23; Article 24; Article 39(e); Article 39(f),Article 21A; Article 23; Article 39(f),Article 24; Article 39(e),Article 21A; Article 23; Article 24; Article 39(f),Article 39(e),60.0,80.0,80.0,60.0,50.0,2,Partial,7,3,1.49444,0.0,1.49446
+C-35,dense_only,True,20,Article 25; Article 26; Article 27; Article 28,Article 25; Article 26; Article 27; Article 28,,Article 25; Article 26; Article 27; Article 28,,100.0,100.0,80.0,40.0,100.0,1,Good,4,6,1.344917,0.0,1.344935
+C-35,hybrid_only,True,20,Article 25; Article 26; Article 27; Article 28,Article 25; Article 26; Article 27; Article 28,,Article 25; Article 26; Article 27; Article 28,,100.0,100.0,80.0,40.0,100.0,1,Good,8,2,1.579754,0.0,1.579769
+C-35,hybrid_reranked,True,10,Article 25; Article 26; Article 27; Article 28,Article 25; Article 26; Article 27; Article 28,,Article 25; Article 26; Article 27; Article 28,,100.0,100.0,80.0,40.0,100.0,1,Good,6,4,1.29206,0.761611,2.053742
+C-35,sparse_only,True,20,Article 25; Article 26; Article 27; Article 28,Article 25; Article 26; Article 27; Article 28,,Article 25; Article 26; Article 27; Article 28,,100.0,100.0,80.0,60.0,100.0,1,Good,6,4,1.539075,0.0,1.539087
+C-36,dense_only,True,20,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,60.0,60.0,100.0,1,Good,5,5,1.388958,0.0,1.388979
+C-36,hybrid_only,True,20,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,60.0,70.0,100.0,1,Good,7,3,1.317216,0.0,1.317243
+C-36,hybrid_reranked,True,10,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,60.0,60.0,100.0,1,Good,6,4,1.480022,0.566593,2.046656
+C-36,sparse_only,True,20,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,60.0,60.0,100.0,1,Good,6,4,1.336204,0.0,1.336226
+C-37,dense_only,True,20,Article 32; Article 226,Article 32; Article 226,,Article 32; Article 226,,100.0,100.0,40.0,20.0,100.0,1,Good,3,7,1.400975,0.0,1.400999
+C-37,hybrid_only,True,20,Article 32; Article 226,Article 32; Article 226,,Article 32; Article 226,,100.0,100.0,40.0,30.0,100.0,1,Good,5,5,1.327781,0.0,1.32781
+C-37,hybrid_reranked,True,10,Article 32; Article 226,Article 32; Article 226,,Article 32; Article 226,,100.0,100.0,60.0,40.0,100.0,1,Good,8,2,1.411787,0.804705,2.216535
+C-37,sparse_only,True,20,Article 32; Article 226,Article 32; Article 226,,Article 32; Article 226,,100.0,100.0,60.0,40.0,100.0,1,Good,3,7,1.4092,0.0,1.409225
+C-38,dense_only,True,20,Article 245; Article 246; Article 246A; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246; Article 246A,Article 245; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246; Article 246A,Article 245; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,20.0,20.0,60.0,70.0,33.33,3,Partial,5,5,1.462094,0.0,1.462117
+C-38,hybrid_only,True,20,Article 245; Article 246; Article 246A; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246; Article 246A,Article 245; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246; Article 246A,Article 245; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,20.0,20.0,40.0,70.0,50.0,2,Partial,5,5,1.454066,0.0,1.454087
+C-38,hybrid_reranked,True,10,Article 245; Article 246; Article 246A; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246,Article 245; Article 246A; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246; Article 246A,Article 245; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,10.0,20.0,60.0,70.0,50.0,2,Partial,5,5,1.343662,0.845457,2.189166
+C-38,sparse_only,True,20,Article 245; Article 246; Article 246A; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246; Article 246A,Article 245; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,Article 246; Article 246A,Article 245; Article 248; Article 249; Article 250; Article 252; Article 253; Article 254; Seventh Schedule,20.0,20.0,60.0,60.0,100.0,1,Partial,3,7,1.439885,0.0,1.439901
+C-39,dense_only,True,20,Article 352; Article 356; Article 360,,Article 352; Article 356; Article 360,,Article 352; Article 356; Article 360,0.0,0.0,0.0,0.0,0.0,,Poor,1,9,1.71285,0.0,1.712881
+C-39,hybrid_only,True,20,Article 352; Article 356; Article 360,Article 352; Article 356; Article 360,,Article 352; Article 356; Article 360,,100.0,100.0,80.0,50.0,50.0,2,Good,5,5,1.39988,0.0,1.399898
+C-39,hybrid_reranked,True,10,Article 352; Article 356; Article 360,Article 352; Article 356; Article 360,,Article 352; Article 356; Article 360,,100.0,100.0,100.0,60.0,100.0,1,Good,8,2,1.402932,0.871249,2.274223
+C-39,sparse_only,True,20,Article 352; Article 356; Article 360,Article 352; Article 356; Article 360,,Article 352; Article 356; Article 360,,100.0,100.0,80.0,70.0,100.0,1,Good,3,7,1.565771,0.0,1.565787
+C-40,dense_only,True,20,Article 52; Article 53; Article 74; Article 75; Article 79; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,42.86,42.86,40.0,30.0,33.33,3,Partial,3,7,1.586509,0.0,1.58653
+C-40,hybrid_only,True,20,Article 52; Article 53; Article 74; Article 75; Article 79; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,42.86,42.86,60.0,40.0,50.0,2,Partial,9,1,1.551185,0.0,1.55121
+C-40,hybrid_reranked,True,10,Article 52; Article 53; Article 74; Article 75; Article 79; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,42.86,42.86,40.0,40.0,100.0,1,Partial,6,4,1.399399,1.009749,2.409256
+C-40,sparse_only,True,20,Article 52; Article 53; Article 74; Article 75; Article 79; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,Article 74; Article 75; Article 79,Article 52; Article 53; Article 80; Article 81,42.86,42.86,60.0,30.0,50.0,2,Partial,4,6,1.644356,0.0,1.644374
+C-41,dense_only,True,20,Article 19(1)(a); Article 19(2),Article 19(1)(a),Article 19(2),Article 19(1)(a); Article 19(2),,50.0,100.0,40.0,30.0,100.0,1,Partial,3,7,1.521987,0.0,1.522013
+C-41,hybrid_only,True,20,Article 19(1)(a); Article 19(2),Article 19(1)(a); Article 19(2),,Article 19(1)(a); Article 19(2),,100.0,100.0,80.0,50.0,100.0,1,Good,6,4,1.357222,0.0,1.357243
+C-41,hybrid_reranked,True,10,Article 19(1)(a); Article 19(2),Article 19(1)(a); Article 19(2),,Article 19(1)(a); Article 19(2),,100.0,100.0,80.0,50.0,100.0,1,Good,7,3,1.400479,0.734738,2.135268
+C-41,sparse_only,True,20,Article 19(1)(a); Article 19(2),Article 19(1)(a),Article 19(2),Article 19(1)(a),Article 19(2),50.0,50.0,60.0,30.0,100.0,1,Partial,3,7,1.93988,0.0,1.9399
+C-42,dense_only,True,20,Article 22(1); Article 22(2); Article 22(3),Article 22(1); Article 22(2); Article 22(3),,Article 22(1); Article 22(2); Article 22(3),,100.0,100.0,80.0,50.0,100.0,1,Good,7,3,1.662601,0.0,1.662617
+C-42,hybrid_only,True,20,Article 22(1); Article 22(2); Article 22(3),Article 22(1); Article 22(2); Article 22(3),,Article 22(1); Article 22(2); Article 22(3),,100.0,100.0,80.0,60.0,100.0,1,Good,6,4,1.369748,0.0,1.369776
+C-42,hybrid_reranked,True,10,Article 22(1); Article 22(2); Article 22(3),Article 22(1); Article 22(2); Article 22(3),,Article 22(1); Article 22(2); Article 22(3),,100.0,100.0,80.0,60.0,100.0,1,Good,7,3,1.361959,5.392154,6.754161
+C-42,sparse_only,True,20,Article 22(1); Article 22(2); Article 22(3),Article 22(1); Article 22(2); Article 22(3),,Article 22(1); Article 22(2); Article 22(3),,100.0,100.0,40.0,30.0,100.0,1,Good,1,9,1.526606,0.0,1.526626
+C-43,dense_only,True,20,Article 15; Article 16; Article 17,Article 15; Article 16,Article 17,Article 15; Article 16,Article 17,66.67,66.67,40.0,60.0,100.0,1,Partial,5,5,1.705441,0.0,1.705467
+C-43,hybrid_only,True,20,Article 15; Article 16; Article 17,Article 15; Article 16,Article 17,Article 15; Article 16,Article 17,66.67,66.67,60.0,40.0,50.0,2,Partial,7,3,2.672121,0.0,2.672441
+C-43,hybrid_reranked,True,10,Article 15; Article 16; Article 17,Article 15; Article 16,Article 17,Article 15; Article 16; Article 17,,66.67,100.0,40.0,50.0,100.0,1,Partial,9,1,1.428715,0.810416,2.239215
+C-43,sparse_only,True,20,Article 15; Article 16; Article 17,Article 15,Article 16; Article 17,Article 15; Article 16,Article 17,33.33,66.67,20.0,40.0,50.0,2,Partial,4,6,2.606842,0.0,2.606863
+C-44,dense_only,True,20,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,100.0,60.0,100.0,1,Good,6,4,1.561039,0.0,1.561059
+C-44,hybrid_only,True,20,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,100.0,70.0,100.0,1,Good,9,1,1.300113,0.0,1.300133
+C-44,hybrid_reranked,True,10,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,80.0,60.0,100.0,1,Good,5,5,1.416108,0.637769,2.053924
+C-44,sparse_only,True,20,Article 29; Article 30,Article 29; Article 30,,Article 29; Article 30,,100.0,100.0,100.0,80.0,100.0,1,Good,7,3,1.331397,0.0,1.331422
+C-45,dense_only,True,20,Article 352; Article 353; Article 354; Article 358; Article 359,Article 353; Article 354; Article 358; Article 359,Article 352,Article 352; Article 353; Article 354; Article 358; Article 359,,80.0,100.0,80.0,70.0,100.0,1,Partial,5,5,1.797401,0.0,1.797429
+C-45,hybrid_only,True,20,Article 352; Article 353; Article 354; Article 358; Article 359,Article 352; Article 353; Article 359,Article 354; Article 358,Article 352; Article 353; Article 354; Article 358; Article 359,,60.0,100.0,60.0,60.0,100.0,1,Partial,7,3,2.078423,0.0,2.078446
+C-45,hybrid_reranked,True,10,Article 352; Article 353; Article 354; Article 358; Article 359,Article 352; Article 353; Article 354; Article 359,Article 358,Article 352; Article 353; Article 354; Article 358; Article 359,,80.0,100.0,80.0,90.0,100.0,1,Partial,6,4,1.478581,0.813843,2.292472
+C-45,sparse_only,True,20,Article 352; Article 353; Article 354; Article 358; Article 359,Article 352; Article 353; Article 359,Article 354; Article 358,Article 352; Article 353; Article 354; Article 358; Article 359,,60.0,100.0,60.0,50.0,50.0,2,Partial,6,4,2.138452,0.0,2.138469
+C-46,dense_only,True,20,Article 21,Article 21,,Article 21,,100.0,100.0,20.0,10.0,100.0,1,Good,4,6,1.242097,0.0,1.242113
+C-46,hybrid_only,True,20,Article 21,Article 21,,Article 21,,100.0,100.0,20.0,10.0,100.0,1,Good,6,4,1.356067,0.0,1.356086
+C-46,hybrid_reranked,True,10,Article 21,Article 21,,Article 21,,100.0,100.0,40.0,30.0,100.0,1,Good,4,6,3.156102,0.797687,3.953837
+C-46,sparse_only,True,20,Article 21,Article 21,,Article 21,,100.0,100.0,20.0,10.0,100.0,1,Good,2,8,1.505359,0.0,1.505396
+C-47,dense_only,True,20,Article 17,Article 17,,Article 17,,100.0,100.0,40.0,20.0,100.0,1,Good,2,8,1.423609,0.0,1.42363
+C-47,hybrid_only,True,20,Article 17,Article 17,,Article 17,,100.0,100.0,40.0,20.0,100.0,1,Good,7,3,1.457274,0.0,1.457292
+C-47,hybrid_reranked,True,10,Article 17,Article 17,,Article 17,,100.0,100.0,40.0,20.0,100.0,1,Good,7,3,1.364967,0.862511,2.227541
+C-47,sparse_only,True,20,Article 17,Article 17,,Article 17,,100.0,100.0,40.0,20.0,100.0,1,Good,2,8,1.704944,0.0,1.704962
+C-48,dense_only,True,20,Article 29(1); Article 29(2),Article 29(1); Article 29(2),,Article 29(1); Article 29(2),,100.0,100.0,60.0,60.0,100.0,1,Good,3,7,1.502673,0.0,1.502691
+C-48,hybrid_only,True,20,Article 29(1); Article 29(2),Article 29(1); Article 29(2),,Article 29(1); Article 29(2),,100.0,100.0,60.0,60.0,100.0,1,Good,7,3,1.527222,0.0,1.527238
+C-48,hybrid_reranked,True,10,Article 29(1); Article 29(2),Article 29(1); Article 29(2),,Article 29(1); Article 29(2),,100.0,100.0,80.0,80.0,100.0,1,Good,7,3,1.448184,0.717066,2.165299
+C-48,sparse_only,True,20,Article 29(1); Article 29(2),Article 29(1); Article 29(2),,Article 29(1); Article 29(2),,100.0,100.0,60.0,50.0,100.0,1,Good,6,4,1.46829,0.0,1.468306
+C-49,dense_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,40.0,40.0,50.0,2,Good,4,6,1.369168,0.0,1.36919
+C-49,hybrid_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,20.0,30.0,100.0,1,Good,6,4,1.314908,0.0,1.314932
+C-49,hybrid_reranked,True,10,Article 32,Article 32,,Article 32,,100.0,100.0,20.0,30.0,100.0,1,Good,7,3,1.358887,0.561656,1.920594
+C-49,sparse_only,True,20,Article 32,Article 32,,Article 32,,100.0,100.0,20.0,10.0,20.0,5,Good,3,7,1.376276,0.0,1.376292
+C-50,dense_only,True,20,Article 368,Article 368,,Article 368,,100.0,100.0,60.0,40.0,100.0,1,Good,4,6,3.392692,0.0,3.39271
+C-50,hybrid_only,True,20,Article 368,Article 368,,Article 368,,100.0,100.0,60.0,40.0,100.0,1,Good,9,1,1.66468,0.0,1.664698
+C-50,hybrid_reranked,True,10,Article 368,Article 368,,Article 368,,100.0,100.0,60.0,30.0,100.0,1,Good,7,3,1.356675,0.721563,2.078298
+C-50,sparse_only,True,20,Article 368,Article 368,,Article 368,,100.0,100.0,60.0,30.0,100.0,1,Good,4,6,1.408256,0.0,1.40828
+C-51,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,1.391012,0.0,1.391041
+C-51,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.612499,0.0,0.612516
+C-51,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.614221,1.170399,1.784664
+C-51,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.628939,0.0,0.628959
+C-52,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.597799,0.0,0.597821
+C-52,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.573527,0.0,0.573553
+C-52,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.603869,0.588075,5.818
+C-52,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.592581,0.0,0.592604
+C-53,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,1.343618,0.0,1.343638
+C-53,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.555335,0.0,0.555357
+C-53,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.566557,0.579496,5.099302
+C-53,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.56722,0.0,0.56724
+C-54,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.677566,0.0,0.677582
+C-54,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.625808,0.0,0.625825
+C-54,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.619197,0.692468,5.749942
+C-54,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.631784,0.0,0.6318
+C-55,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,1.527122,0.0,1.527143
+C-55,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.741304,0.0,0.741333
+C-55,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.575164,0.61404,4.142797
+C-55,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,1.178001,0.0,1.178024
+C-56,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.323873,0.0,0.323888
+C-56,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.366067,0.0,0.36608
+C-56,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.327625,20.117412,27.526767
+C-56,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.542623,0.0,0.542636
+C-57,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.546447,0.0,0.546471
+C-57,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.544526,0.0,0.544552
+C-57,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.629693,2.094588,34.771391
+C-57,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.3287,0.0,0.328723
+C-58,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,1.476897,0.0,1.476914
+C-58,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.36395,0.0,0.363968
+C-58,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.374783,0.718838,14.547025
+C-58,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.394446,0.0,0.394462
+C-59,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,1.28622,0.0,1.286238
+C-59,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.372038,0.0,0.372064
+C-59,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.380352,0.544698,13.229488
+C-59,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.372018,0.0,0.372035
+C-60,dense_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.400903,0.0,0.400917
+C-60,hybrid_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.400827,0.0,0.400844
+C-60,hybrid_reranked,False,10,,,,,,,,,,,,Not scored (no required provisions),0,0,0.432618,0.614491,15.395031
+C-60,sparse_only,False,20,,,,,,,,,,,,Not scored (no required provisions),0,0,0.472787,0.0,0.472802

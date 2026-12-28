@@ -1,0 +1,1289 @@
+1. Query:
+Explain Article 21 of the Constitution of India in simple language. Identify the relevant constitutional text and explain the scope of the protection it provides.
+
+Answer:
+Article 21 says: "No person shall be deprived of his life or personal liberty except according to procedure established by law." In plain words, the Constitution protects every person’s right to live and to be free from arbitrary arrest, detention, or death. You can’t be taken away from society or killed unless the government follows a clear, fair legal process that’s written down in law. For example, if someone is arrested, the police must follow the rules set out in the law—like giving you notice, allowing you to see a judge, and giving you a chance to defend yourself. The protection covers both the right to life (not being killed) and personal liberty (not being imprisoned or confined without a lawful reason). It’s a fundamental right that the state must respect and can only override when a legitimate, lawful procedure is followed.
+
+Citations:
+
+Article 21
+
+Logs:
+
+=======New Conversation======
+New Session id: 5089017f-c241-413d-b9f6-6b3ce029a074
+
+=======New Sub-Conversation======
+Current Session id: 5089017f-c241-413d-b9f6-6b3ce029a074
+
+=======New Sub-Conversation======
+Current Session id: 5089017f-c241-413d-b9f6-6b3ce029a074
+Checked redis
+Checked semantic cache
+
+Response is from LLM
+
+
+========== PROMPT PREVIEW ==========
+
+User Question:
+Explain Article 21 of the Constitution of India in simple language. Identify the relevant constitutional text and explain the scope of the protection it provides.
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 21 
+21. Protection of life and personal liberty. —No pe rson shall be 
+deprived of his life or personal liberty except according to procedure established 
+by  law. 
+ 
+
+
+Article 19 — Clause (1)
+19. Protection of certain rights regarding freedom of speech, etc.—
+(1) All citizens shall have the right—
+(a) to freedom of speech and expression;
+(b) to assemble peaceably and without arms;
+(c) to form associations or unions 2[or co-operative societies]; (d) to move freely throughout the trritory of India;
+
+(e) to reside and settle in any part of the territory of India; 1[and]
+2[(f)* * * * *]
+(f) to practise any profession, or t o carry on any occupation, trade or
+business.
+
+
+
+Article 29
+29. Protection of interests of minorities .—(1) Any section of the
+citizens residing in the territory of India or any part thereof having a distinct  
+language, script or culture of its own shall have the right to conserve the same.  
+(2) No citizen shall be denied ad mission into any educational institution
+maintained by the State or receiving aid out of State funds on grounds only of     
+religion,   race,   caste,   language   or   any   of   them.
+
+ Article 30
+30. Right of minorities to establish and administer educational
+institutions.—(1) All minorities, whether based on religion or language, shall     
+have the right to establish and administer educational institutions of their choice.
+
+1[(1A) In making any law providing for the compulsory acquisition of any
+property of an educational institution established and administered by a minority, 
+referred to in clause (1), the State shall ensure that the amount fixed by or      
+determined under such law for the acquisition of s...
+
+Article 210
+210. Language to be used in the Legislature .—(1) Notwithstanding
+anything in Part XVII, but subject to the provisions of article 348, business in the
+Legislature of a State shall be transacted in the official language or languages of
+
+the State or in Hindi or in English:
+Provided that the Speaker of the Legislative Assembly or Chairman of the
+Legislative Council, or person acting as such, as the case may be, may permit      
+any memb er who cannot adequately express himself in any of the languages
+aforesaid to address the House in his mother-tongue.
+(2) Unless the Legislature of the State by law otherwise provides, this
+article shall, after the expiration of a period of fifteen years f rom the
+commencement of this Constitution, have effect as if the words “or in English”     
+were omitted therefrom:
+1[Provided that in relation to the 2[Legislatures of the States of Himachal        
+Pradesh, Manipur, Meghalaya and Tripura] this clause shall have effect as if for   
+the words “fifte...
+
+Article 14
+14. Equality before law. —The State shall not deny to any person
+equality before the law or the equal protection of the laws within the territory of
+
+India.
+
+
+(Full context was sent to the LLM.)
+Answer:
+
+Prompt preview:
+ None
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+Explain Article 21 of the Constitution of India in simple language. Identify the relevant constitutional text and explain the scope of the protection it provides.    
+
+AND
+
+Response:
+Article 21 says: "No person shall be deprived of his life or personal liberty excep
+t according to procedure established by law." In plain words, the Constitution prot
+ects every person’s right to live and to be free from arbitrary arrest, detention, 
+or death. You can’t be taken away from society or killed unless the government foll
+ows a clear, fair legal process that’s written down in law. For example, if someone
+ is arrested, the police must follow the rules set out in the law—like giving you n
+otice, allowing you to see a judge, and giving you a chance to defend yourself. The
+ protection covers both the right to life (not being killed) and personal liberty (
+not being imprisoned or confined without a lawful reason). It’s a fundamental right
+ that the state must respect and can only override when a legitimate, lawful procedure is followed.
+
+Citations:
+- Article 21
+
+To database chat_history with session_id: 5089017f-c241-413d-b9f6-6b3ce029a074     
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+
+Copilot's answer:
+Article 21
+
+Actual articles:
+Article 21
+
+-------------------------------------------------------------------------------------------
+
+2. Query:
+Compare Articles 14 and 15 of the Constitution of India. Explain the protections provided by each and how they differ.
+
+Answer:
+Article 14 says that every person in India must be treated the same by the law – no one can be denied equality before the law or the equal protection of the laws. It’s a broad, general promise that the state can’t discriminate in any way.
+
+Article 15 is more specific. It bars the state from discriminating against a citizen on the grounds of religion, race, caste, sex, or place of birth. It also says the state can’t impose restrictions on things like shops, restaurants, public roads, or other public places because of those grounds. Importantly, Article 15 allows the state to make special provisions for women, children, and for socially and educationally backward classes, as well as for Scheduled Castes and Scheduled Tribes.
+
+So, the difference is that Article 14 is a broad equality principle, while Article 15 spells out concrete prohibitions against discrimination on particular grounds and even lets the state create affirmative measures for disadvantaged groups.
+
+Citations:
+
+Article 14
+Article 15
+
+Logs:
+=======New Conversation(Button)======
+New Session id: 7e1881d0-dfb1-4523-9e9a-f3b5533e1401
+
+=======New Sub-Conversation======
+Current Session id: 7e1881d0-dfb1-4523-9e9a-f3b5533e1401
+
+=======New Sub-Conversation======
+Current Session id: 7e1881d0-dfb1-4523-9e9a-f3b5533e1401
+Checked redis
+
+Query: Compare Articles 14 and 15 of the Constitution of India. Explain the protections provided by each and how they differ.
+
+
+Cached Query:
+ Explain Article 21 of the Constitution of India in simple language. Identify the relevant constitutional text and explain the scope of the protection it provides.   
+
+Semantic score: 0.733875334
+Semantic Threshold: 0.7
+Query articles: {'14'}
+Cached articles: {'21'}
+Checked semantic cache
+
+Response is from LLM
+
+
+========== PROMPT PREVIEW ==========
+
+User Question:
+Compare Articles 14 and 15 of the Constitution of India. Explain the protections provided by each and how they differ.
+
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 15 — Clauses (1)–(4)
+15. Prohibition of discrimination on grounds of religion, race, caste,
+sex or place of birth.—
+
+(1) The State shall not discriminate against any citizen on grounds only of religion,
+race, caste, sex, place of birth or any of them.
+
+(2) No citizen shall, on grounds only of religion, race, caste, sex, place of      
+birth or any of them, be subject to any disability, liability, restriction or condition
+with regard to:
+(a) access to shops, public restaurants, hotels and places of public
+entertainment; or
+(b) the use of wells, tanks, bathing ghats, roads and places of public
+resort maintained wholly or partly out of State funds or dedicated to the
+use of the general public.
+
+(3) Nothing in this article shall prevent the State from making any special        
+provision for women and children.
+1[(4) Nothing in this article or in clause (2) of article 29 shall prevent the     
+State from making any special provision for the advancement of any socially and    
+educatio...
+
+Article 14
+14. Equality before law. —The State shall not deny to any person
+equality before the law or the equal protection of the laws within the territory of
+
+India.
+
+
+Article 366 — Clauses (13)–(20)
+(13) “guarantee” includes any obligation undertaken before the
+commencement of this Constitution to make payments in the event of the
+profits of an undertaking falling short of a specified amount;
+(14) “High Court” means any Court which is deemed for the
+purposes of this Constitution to be a High Court for any State and
+includes—
+(a) any Court in the territory of India constituted or
+reconstituted under this Constitution as a High Court; and
+(b) any other Court in the territory of India which may be
+declared by Parliament by law to be a High Court for all or any  of
+the purposes of this Constitution;
+(15) “Indian State” means any territory which t he Government of
+the Dominion of India recognised as such a State;
+
+(16) “Part” means a Part of this Constitution;
+(17) “pension” means a pension, whether contributory or not, of any kind whatsoever payable to or in respect of any  person, and includes
+retired pay so  payable; a gratuity so pay...
+
+Article 19 — Clause (1)
+19. Protection of certain rights regarding freedom of speech, etc.—
+(1) All citizens shall have the right—
+(a) to freedom of speech and expression;
+(b) to assemble peaceably and without arms;
+(c) to form associations or unions 2[or co-operative societies]; (d) to move freely throughout the trritory of India;
+
+(e) to reside and settle in any part of the territory of India; 1[and]
+2[(f)* * * * *]
+(f) to practise any profession, or t o carry on any occupation, trade or
+business.
+
+
+
+Article 13
+13. Laws inconsistent with or in derogation of the fundamental
+rights.—(1) All laws in force in the territory of India immediately before the     
+commencement of this Constitution, in so far as they are inconsistent with the     
+provisions of this Part, shall, to the extent of such inconsistency, be void.      
+(2) The State shall not make any  law which takes away or abridges the
+rights conferred by this Part and any law made in contravention of this clause     
+shall, to the extent of the contravention, be void.
+(3) In this article, unless the context otherwise requires,—
+(a) “law” includes any Ordinance, order, bye-law, rule, regulation,
+notification, custom or usage having in the territory of India the force of        
+law;
+(b) “laws in force” includes laws passed or made by a Legislature
+or other competent authority in the territory of India before the
+commencement of this Constitution and not previously repealed,
+notwithstanding that any such law or any part thereof may not be the...
+
+(Full context was sent to the LLM.)
+Answer:
+
+Prompt preview:
+ None
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+ one can be denied equality before the law or the equal protection of the laws. It’s a broad, general promise that the state can’t discriminate in any way.
+
+Article 15 is more specific. It bars the state from discriminating against a citizen on the grounds of religion, race, caste, sex, or place of birth. It also says the state can’t impose restrictions on things like shops, restaurants, public roads, or other public places because of those grounds. Importantly, Article 15 allows the state to make special provisions for women, children, and for socially and educationally backward classes, as well as for Scheduled Castes and Scheduled Tribes.      
+So, the difference is that Article 14 is a broad equality principle, while Article 15 spells out concrete prohibitions against discrimination on particular grounds and even lets the state create affirmative measures for disadvantaged groups.        
+Citations:
+- Article 14
+- Article 15
+
+To database chat_history with session_id: 7e1881d0-dfb1-4523-9e9a-f3b5533e1401     
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+Copilot:
+### Article 14: Equality Before Law and Equal Protection of the Laws
+
+* **Protection Provided:** Article 14 guarantees that the State shall not deny to any person **equality before the law** (borrowed from English common law, meaning the absence of any special privilege in favor of any individual and the equal subjection of all classes to the ordinary law) or the **equal protection of the laws** (borrowed from the American Constitution, meaning equality of treatment under equal circumstances, allowing for reasonable classification among people).
+* **Scope:** It applies to *any person* (citizens and foreigners alike) within the territory of India.
+
+---
+
+### Article 15: Prohibition of Discrimination
+
+* **Protection Provided:** Article 15 prohibits the State from discriminating against any citizen on grounds **only** of religion, race, caste, sex, place of birth, or any of them. It also ensures that citizens are not subjected to any disability, liability, restriction, or condition regarding access to shops, public restaurants, hotels, and places of public entertainment, or the use of wells, tanks, bathing ghats, roads, and places of public resort maintained wholly or partly out of State funds or dedicated to the general public.
+* **Exceptions/Special Provisions:** Clauses (3) through (6) empower the State to make special provisions for women and children, for the advancement of socially and educationally backward classes (Scheduled Castes and Scheduled Tribes) including in educational institutions, and for economically weaker sections (EWS).
+* **Scope:** Its core non-discrimination protections apply *only to citizens*.
+
+---
+
+### Key Differences
+
+* **Applicability and Beneficiaries:** Article 14 applies to all persons (both citizens and non-citizens), whereas the core non-discrimination guarantees under Article 15 apply exclusively to citizens.
+* **Nature of Protection:** Article 14 establishes the broad, foundational principle of equality and legal protection across all legislative and executive actions. Article 15 is a specific application of equality that targets discrimination based strictly on designated grounds (religion, race, caste, sex, or place of birth).
+* **Permissible Classification vs. Ground-Specific Prohibition:** While Article 14 permits reasonable classification for legislative purposes as long as it is not arbitrary, Article 15 explicitly forbids the State from using specific characteristics (religion, race, caste, sex, place of birth) as the sole basis for discrimination, subject only to explicitly carved-out affirmative action exceptions for women, children, backward classes, and economically weaker sections.
+
+Actual articles:
+Article 14
+Article 15
+
+-------------------------------------------------------------------------------------------
+
+3. Query:
+What constitutional safeguards may apply when a person is arrested without being informed of the grounds for arrest?
+
+Answer:
+What constitutional safeguards may apply when a person is arrested without being informed of the grounds for arrest?
+
+The Constitution protects you in two key ways when you’re taken into custody. First, Article 22, clause (1) says that no one can be held in jail without being told the reason for the arrest as soon as possible, and you must be allowed to consult a lawyer of your choice. Second, clause (2) requires that you be brought before a magistrate within 24 hours of the arrest (excluding travel time) and that you cannot be kept in custody longer than that without a magistrate’s approval. These safeguards apply unless the arrest falls under the special exceptions for enemy aliens or preventive‑detention laws. In plain terms, you’re entitled to know why you’re being arrested and to have legal help right away, and you must be seen by a judge within a day.
+
+Citations:
+
+Article 22, clause (1)
+Article 22, clause (2)
+
+Logs:
+=======New Conversation(Button)======
+New Session id: f47e1122-f5fa-4b2d-a5ba-f58b807834c7
+
+=======New Sub-Conversation======
+Current Session id: f47e1122-f5fa-4b2d-a5ba-f58b807834c7
+
+=======New Sub-Conversation======
+Current Session id: f47e1122-f5fa-4b2d-a5ba-f58b807834c7
+Checked redis
+
+Query: What constitutional safeguards may apply when a person is arrested without being informed of the grounds for arrest?
+
+Cached Query:
+ Rights against arrest
+
+Semantic score: 0.668246329
+Semantic Threshold:  0.7
+Query article: None
+Cached article: None
+Checked semantic cache
+
+Response is from LLM
+
+
+Prompt preview:
+
+You are a legal assistant.
+
+User Question:
+What constitutional safeguards may apply when a person is arrested without being informed of the grounds for arrest?
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 22 — Clauses (1)–(3)
+22. Protection against arrest and detention in certain cases. —(1) No
+person who is arrested shall be detained in custody without being informed, as      
+soon as may be, of the grounds for such arrest nor shall he be denied the right to  
+consult, and to be defended by, a legal practitioner of his choice.
+
+(2) Every person who is arrested and detained in custody shall be produced before the nearest magistrate within a period of twenty -four hours of
+such arrest excluding the time necessary for the journey from the place of arrest   
+to the court of the magistrate and no such person shall be detained in custody      
+beyond the said period without the authority of a magistrate.
+(3) Nothing in clauses (1) and (2) shall apply—
+(a) to any person who for the time b
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+What constitutional safeguards may apply when a person is arrested without being informed of the grounds for arrest?
+
+AND
+
+Response:
+The Constitution protects you in two key ways when you’re taken into custody. First,
+ Article 22, clause (1) says that no one can be held in jail without being told the 
+reason for the arrest as soon as possible, and you must be allowed to consult a lawy
+er of your choice. Second, clause (2) requires that you be brought before a magistra
+te within 24 hours of the arrest (excluding travel time) and that you cannot be kept
+ in custody longer than that without a magistrate’s approval. These safeguards apply
+ unless the arrest falls under the special exceptions for enemy aliens or preventive
+‑detention laws. In plain terms, you’re entitled to know why you’re being arrested and to have legal help right away, and you must be seen by a judge within a day.     
+
+Citations:
+- Article 22, clause (1)
+- Article 22, clause (2)
+
+To database chat_history with session_id: f47e1122-f5fa-4b2d-a5ba-f58b807834c7      
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+Copilot:
+Article 22, Clauses (1) and (2)
+
+Actual articles:
+Article 22, Clauses (1) and (2) and (3)
+
+-------------------------------------------------------------------------------------------
+
+4. Query:
+What constitutional protections are relevant to a person who wants to criticize the government publicly?
+
+Answer:
+If you want to criticize the government publicly, the Constitution gives you a few key protections. First, Articles 194 and 105 guarantee freedom of speech inside the State Legislatures and Parliament. That means you can speak freely in those bodies, and members are protected from court action for what they say there. Second, Article 361A protects anyone who publishes a true report of what happens in those legislative bodies from civil or criminal liability—unless the publication is made with malice. Finally, Article 361 says that the Constitution does not restrict the right to bring legal proceedings against the government, so you can also pursue legal action if you believe the government has acted unlawfully. These provisions together give you a solid constitutional basis for publicly criticizing the government.
+
+Citations:
+
+Article 194 (freedom of speech in State Legislatures)
+Article 105 (freedom of speech in Parliament)
+Article 361A (protection of publication of proceedings)
+Article 361 (right to bring proceedings against the government)
+
+Logs:
+=======New Sub-Conversation======
+Current Session id: 4e5430e0-bc59-47fa-8896-fb9f6f558d76
+Checked redis
+
+Query: What constitutional protections are relevant to a person who wants to criticize the government publicly?
+
+Cached Query:
+ A government authority treats two people differently despite their circumstances being similar. Which constitutional protections might be relevant?
+
+Semantic score: 0.533240378
+Semantic Threshold:  0.7
+Query article: None
+Cached article: None
+Checked semantic cache
+
+Response is from LLM
+
+
+Prompt preview:
+
+You are a legal assistant.
+
+User Question:
+What constitutional protections are relevant to a person who wants to criticize the government publicly?
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 194 — Clauses (1)–(2)
+194. Powers, privileges, etc., of the Houses of Legislatures and of the
+members and committees thereof. —(1) Subject to the provisions of this
+Constitution and to the rules and standing orders regulating the procedure of the   
+Legislature, there shall be freedom of speech in the Legislature of every State.    
+(2) No member of the Legislature of a State shall be liable to any
+proceedings in any court in respect of anything said or any vote given by him in    
+the Legislature or any co mmittee thereof, and no person shall be so liable in      
+respect of the publication by or under the authority of a House of such a
+Legislature of any report, paper, votes or proceedings.
+
+
+
+Article 194 — Clauses (3)–(4)
+1[(3) In other respects, the powers, privi leges and immunities of a
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+What constitutional protections are relevant to a person who wants to criticize the government publicly?
+
+AND
+
+Response:
+If you want to criticize the government publicly, the Constitution gives you a few k
+ey protections. First, Articles 194 and 105 guarantee freedom of speech inside the S
+tate Legislatures and Parliament. That means you can speak freely in those bodies, a
+nd members are protected from court action for what they say there. Second, Article 
+361A protects anyone who publishes a true report of what happens in those legislativ
+e bodies from civil or criminal liability—unless the publication is made with malice
+. Finally, Article 361 says that the Constitution does not restrict the right to bri
+ng legal proceedings against the government, so you can also pursue legal action if 
+you believe the government has acted unlawfully. These provisions together give you a solid constitutional basis for publicly criticizing the government.
+
+Citations:
+- Article 194 (freedom of speech in State Legislatures)
+- Article 105 (freedom of speech in Parliament)
+- Article 361A (protection of publication of proceedings)
+- Article 361 (right to bring proceedings against the government)
+
+To database chat_history with session_id: 4e5430e0-bc59-47fa-8896-fb9f6f558d76      
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+
+Copilot:
+Article 19, Clause (1)(a) and Clause (2)
+
+* **Protection & Provision:** Protects freedom of speech and expression (Article 19(1)(a)), allowing citizens to publicly criticize the government.
+* **Permissible Restrictions:** Clause (2) allows the State to impose reasonable restrictions in the interests of the sovereignty and integrity of India, the security of the State, friendly relations with foreign States, public order, decency, morality, contempt of court, defamation, or incitement to an offence.
+
+Actual articles:
+Article 19, Clause (1)(a) and Clause (2)
+
+-------------------------------------------------------------------------------------------
+
+5. Query:
+Police entered my house and arrested my parent without explaining why. What constitutional protections might be relevant, and what additional facts would matter?
+
+Answer:
+The main protection that applies here is Article 22, clauses (1)–(3). It says that if someone is arrested, the police must: 1) tell you as soon as possible why you’re being taken; 2) let you choose a lawyer and have that lawyer help you; and 3) bring you before a magistrate within 24 hours (after the trip to the court). If any of those steps were skipped, the arrest could be challenged. If the arrest was part of a preventive‑detention scheme, clauses (4)–(5) would also apply, requiring the police to give you the grounds for the detention and to let you contest it.
+
+To see whether the arrest was lawful, you’d need more facts:
+
+Did the police have a warrant or a valid reason to enter the house?
+Were you told the specific charge or reason for the arrest?
+Did the police give you the right to a lawyer?
+Were you brought before a magistrate within 24 hours?
+Is your parent an enemy alien or under a preventive‑detention law?
+These details help determine if the police followed the constitutional requirements.
+
+Citations: Article 22 (1)–(3); Article 22 (4)–(5).
+
+Logs:
+=======New Conversation(Button)======
+New Session id: e49a578e-6eb2-4b41-8f93-788f0e4dc192
+
+=======New Sub-Conversation======
+Current Session id: e49a578e-6eb2-4b41-8f93-788f0e4dc192
+
+=======New Sub-Conversation======
+Current Session id: e49a578e-6eb2-4b41-8f93-788f0e4dc192
+Checked redis
+
+Query: Police entered my house and arrested my parent without explaining why. What 
+constitutional protections might be relevant, and what additional facts would matter?
+
+
+Cached Query:
+ Compare Articles 14 and 15 of the Constitution of India. Explain the protections provided by each and how they differ.
+
+
+Semantic score: 0.293531328
+Semantic Threshold: 0.7
+Query articles: set()
+Cached articles: {'14'}
+Checked semantic cache
+
+Response is from LLM
+
+
+========== PROMPT PREVIEW ==========
+
+User Question:
+Police entered my house and arrested my parent without explaining why. What constitutional protections might be relevant, and what additional facts would matter?     
+
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 22 — Clauses (1)–(3)
+22. Protection against arrest and detention in certain cases. —(1) No
+person who is arrested shall be detained in custody without being informed, as     
+soon as may be, of the grounds for such arrest nor shall he be denied the right to 
+consult, and to be defended by, a legal practitioner of his choice.
+
+(2) Every person who is arrested and detained in custody shall be produced before the nearest magistrate within a period of twenty -four hours of
+such arrest excluding the time necessary for the journey from the place of arrest  
+to the court of the magistrate and no such person shall be detained in custody     
+beyond the said period without the authority of a magistrate.
+(3) Nothing in clauses (1) and (2) shall apply—
+(a) to any person who for the time being is an enemy alien; or
+(b) to any person who is arrested or detained under any law providing
+for preventive detention.
+
+
+
+Article 20
+20. Protection in respect of conviction for offences. —(1) No perso n
+shall be convicted of any offence except for violation of a law in force at the time
+of the commission of the Act charged as an offence, nor be subjected to a penalty  
+greater than that which might have been inflicted under the law in force at the    
+time of the commission of the offence.
+(2) No person shall be prosecuted and punished for the same offence more
+than once.
+(3) No person accused of any offence shall be compelled to be a witness
+against  himself.
+
+
+
+Article 22 — Clauses (4)–(5)
+(4) No law providing for preventive detention shall authorise the detention       
+of a person for a longer period than three months unless—
+(a) an Advisory Board consisting of persons who are, or have been, or
+are qualified to be appointed as, Judges of a High Cour t has reported
+before the expiration of the said period of three months that there is in its      
+opinion sufficient cause for such detention:
+
+Provided that nothing in this sub -clause shall authorise the detention of
+any person beyond the maximum period prescr ibed by any law made by Parliament     
+under sub-clause (b) of clause (7); or
+(b) such person is detained in accordance with the provisions of any
+law made by Parliament under sub-clauses (a) and (b) of clause (7).
+(5) When any person is detained in pursuance of an order made under any
+law providing for preventive detention, the authority  making the order shall, as  
+soon as may be, communicate to such person the grounds on which the orde...        
+
+Article 22 — Clauses (6)–(7)
+(6) Nothing in clause (5) shall require the authority making any such order        
+as is referred to in that clause to disclose facts which such authority considers to
+be against the public interest to disclose.
+(7) Parliament may by law prescribe—
+(a) the circumstances under which, and the class or classes of cases in
+which, a person may be detained for a period longer than three months
+under any law providing for preventive detention without obtaining the opinion of an Advisory Board in accordance with the provisions of
+sub-clause (a) of clause (4);
+(b) the maximum period for which any person may in any class or
+classes of cases be detained under any law providing for preventive
+detention; and
+(c) the procedure to be followed by an Advisory Board in an inquiry
+under sub-clause (a) of clause (4).
+
+
+Right against Exploitation
+
+
+Article 19 — Clause (1)
+19. Protection of certain rights regarding freedom of speech, etc.—
+(1) All citizens shall have the right—
+(a) to freedom of speech and expression;
+(b) to assemble peaceably and without arms;
+(c) to form associations or unions 2[or co-operative societies]; (d) to move freely throughout the trritory of India;
+
+(e) to reside and settle in any part of the territory of India; 1[and]
+2[(f)* * * * *]
+(f) to practise any profession, or t o carry on any occupation, trade or
+business.
+
+
+
+(Full context was sent to the LLM.)
+Answer:
+
+Prompt preview:
+ None
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+Police entered my house and arrested my parent without explaining why. What constitutional protections might be relevant, and what additional facts would matter?     
+
+
+AND
+
+Response:
+The main protection that applies here is Article 22, clauses (1)–(3). It says that 
+if someone is arrested, the police must: 1) tell you as soon as possible why you’re
+ being taken; 2) let you choose a lawyer and have that lawyer help you; and 3) brin
+g you before a magistrate within 24 hours (after the trip to the court). If any of 
+those steps were skipped, the arrest could be challenged. If the arrest was part of
+ a preventive‑detention scheme, clauses (4)–(5) would also apply, requiring the police to give you the grounds for the detention and to let you contest it.
+
+To see whether the arrest was lawful, you’d need more facts:
+
+* Did the police have a warrant or a valid reason to enter the house?
+* Were you told the specific charge or reason for the arrest?
+* Did the police give you the right to a lawyer?
+* Were you brought before a magistrate within 24 hours?
+* Is your parent an enemy alien or under a preventive‑detention law?
+
+These details help determine if the police followed the constitutional requirements.
+
+Citations: Article 22 (1)–(3); Article 22 (4)–(5).
+
+To database chat_history with session_id: e49a578e-6eb2-4b41-8f93-788f0e4dc192     
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+-------------------------------------------------------------------------------------------
+
+6. Query:
+A government authority treats two people differently despite their circumstances being similar. Which constitutional protections might be relevant?
+
+Answer:
+The main protection that comes into play is Article 14, which says that everyone must be treated equally before the law and that the state cannot deny anyone equal protection of the laws. In plain terms, if a government body gives one person a benefit or a penalty that the other person, who is in a similar situation, does not receive, that could be a violation of Article 14. If the difference is about a job or a public office, Article 16 also matters because it guarantees equal opportunity for all citizens in matters of public employment and forbids discrimination on grounds like religion, caste, sex, etc. So, in a case where two people are treated differently despite similar circumstances, you would look first at Article 14 and then at Article 16 if it involves employment.
+
+Citations:
+
+Article 14 (Equality before law)
+Article 16 (Equality of opportunity in public employment)
+
+Logs:
+=======New Sub-Conversation======
+Current Session id: b5813c56-ca04-41f0-8cdf-0fdd2f259e8e
+Checked redis
+Checked semantic cache
+
+Response is from LLM
+
+
+Prompt preview:
+
+You are a legal assistant.
+
+User Question:
+A government authority treats two people differently despite their circumstances being similar. Which constitutional protections might be relevant?
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 14
+14. Equality before law. —The State shall not deny to any person
+equality before the law or the equal protection of the laws within the territory of 
+India.
+
+
+Article 16 — Clauses (1)–(3)
+16. Equality of opportunity in matters of public employment. —(1)
+There shall be equality of opportunity for all citizens in matters relating to      
+employment or appointment to any office under the State.
+(2) No citizen shall, on grounds only of religion, race, caste, sex, descent,       
+place of birth, residence or any of them, be ineligible for, or discriminated against
+in respect of, any employment or office under the State.
+(3) Nothing in this article shall prevent Parliament from making any law
+prescribing, in regard to a class or classes of employme
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+A government authority treats two people differently despite their circumstances being similar. Which constitutional protections might be relevant?
+
+AND
+
+Response:
+The main protection that comes into play is Article 14, which says that everyone mus
+t be treated equally before the law and that the state cannot deny anyone equal prot
+ection of the laws. In plain terms, if a government body gives one person a benefit 
+or a penalty that the other person, who is in a similar situation, does not receive,
+ that could be a violation of Article 14. If the difference is about a job or a publ
+ic office, Article 16 also matters because it guarantees equal opportunity for all c
+itizens in matters of public employment and forbids discrimination on grounds like r
+eligion, caste, sex, etc. So, in a case where two people are treated differently des
+pite similar circumstances, you would look first at Article 14 and then at Article 16 if it involves employment.
+
+Citations:
+- Article 14 (Equality before law)
+- Article 16 (Equality of opportunity in public employment)
+
+To database chat_history with session_id: b5813c56-ca04-41f0-8cdf-0fdd2f259e8e      
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+
+Copilot:
+Article 14
+
+* **Protection & Provision:** Guarantees equality before the law and equal protection of the laws, prohibiting arbitrary or discriminatory state action when treating individuals in similar circumstances.
+
+Actual articles:
+Article 14
+
+-------------------------------------------------------------------------------------------
+
+7. Query:
+What constitutional provisions are relevant to personal liberty and safeguards against arbitrary arrest?
+
+Answer:
+The Constitution protects your personal liberty mainly in two places:
+
+Article 21 – It says no one can be deprived of life or personal liberty unless the law provides a proper procedure. In plain terms, you can’t be taken away or kept in custody without a legal process.
+
+Article 22 – This gives the specific rules that guard against arbitrary arrest:
+
+Clause (1) – When you’re arrested you must be told the reason and you have the right to choose a lawyer.
+Clause (2) – You must be brought before a magistrate within 24 hours (excluding travel time). You can’t be held longer than that without the magistrate’s permission.
+Clause (3) – These rules don’t apply to enemy aliens or to people detained under preventive‑detention laws.
+These two articles together form the constitutional shield that keeps arbitrary arrest and detention in check. (Article 22 clauses 6‑7 add extra detail about preventive detention, but the core safeguards are in the first three clauses.)
+
+Citations:
+
+Article 21
+Article 22 (clauses 1‑3)
+
+Logs:
+=======New Sub-Conversation======
+Current Session id: 1a18eb62-75e9-4b9f-af69-dc1334824c74
+Checked redis
+Checked semantic cache
+
+Response is from LLM
+
+
+Prompt preview:
+
+You are a legal assistant.
+
+User Question:
+What constitutional provisions are relevant to personal liberty and safeguards against arbitrary arrest?
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 21
+21. Protection of life and personal liberty. —No pe rson shall be
+deprived of his life or personal liberty except according to procedure established  
+by  law.
+
+
+
+Article 22 — Clauses (1)–(3)
+22. Protection against arrest and detention in certain cases. —(1) No
+person who is arrested shall be detained in custody without being informed, as      
+soon as may be, of the grounds for such arrest nor shall he be denied the right to  
+consult, and to be defended by, a legal practitioner of his choice.
+
+(2) Every person who is arrested and detained in custody shall be produced before the nearest magistrate within a period of twenty -four hours of
+such arrest excluding the time necessary for the journey from the place of arrest   
+to the court of the magistrate and no such person shall be deta
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+What constitutional provisions are relevant to personal liberty and safeguards against arbitrary arrest?
+
+AND
+
+Response:
+The Constitution protects your personal liberty mainly in two places:
+
+1. **Article 21** – It says no one can be deprived of life or personal liberty unles
+s the law provides a proper procedure. In plain terms, you can’t be taken away or kept in custody without a legal process.
+
+2. **Article 22** – This gives the specific rules that guard against arbitrary arrest:
+   * **Clause (1)** – When you’re arrested you must be told the reason and you have the right to choose a lawyer.
+   * **Clause (2)** – You must be brought before a magistrate within 24 hours (exclu
+ding travel time). You can’t be held longer than that without the magistrate’s permission.
+   * **Clause (3)** – These rules don’t apply to enemy aliens or to people detained under preventive‑detention laws.
+
+These two articles together form the constitutional shield that keeps arbitrary arre
+st and detention in check. (Article 22 clauses 6‑7 add extra detail about preventive detention, but the core safeguards are in the first three clauses.)
+
+Citations:
+- Article 21
+- Article 22 (clauses 1‑3)
+
+To database chat_history with session_id: 1a18eb62-75e9-4b9f-af69-dc1334824c74      
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+
+Copilot:
+Article 21, Article 22, Clauses (1) and (2)
+
+* **Article 21:** Guarantees that no person shall be deprived of their life or personal liberty except according to procedure established by law.
+* **Article 22 (Clauses 1 & 2):** Safeguards against arbitrary arrest by mandating that an arrested person must be informed of the grounds for arrest, granted the right to legal representation, and produced before a magistrate within 24 hours.
+
+Actual articles:
+Article 21
+Article 22, Clauses 1-3
+
+-------------------------------------------------------------------------------------------
+
+8. Query:
+What restrictions are permitted on freedom of speech and expression under the Indian Constitution? Identify the relevant provision and grounds.
+
+Answer:
+The Constitution gives you the right to speak freely in Article 19(1)(a). But that right isn’t absolute. Article 19(2) says the state can make laws that put reasonable limits on that freedom when those limits are needed for:
+
+Sovereignty and integrity of India – protecting the country from threats or attempts to break it apart.
+Security of the State – keeping the nation safe from internal or external danger.
+Friendly relations with foreign states – preventing speech that could hurt diplomatic ties.
+Public order – stopping speech that could incite violence or chaos.
+Decency or morality – banning obscene or indecent content.
+Contempt of court – stopping speech that undermines the judicial system.
+Defamation – protecting people’s reputation from false statements.
+Incitement to an offence – stopping speech that encourages people to commit crimes.
+In plain terms, you can say almost anything, but the government can restrict speech that threatens national security, public peace, or the dignity of others, as long as the law is reasonable and follows the guidelines in Article 19(2).
+
+Citations:
+
+Article 19(1)(a) – right to freedom of speech and expression
+Article 19(2) – permissible restrictions and their grounds
+
+Logs:
+=======New Sub-Conversation======
+Current Session id: cbb1394f-eacb-4e11-b5bf-fc4430c7c5a4
+Checked redis
+
+Query: What restrictions are permitted on freedom of speech and expression under the Indian Constitution? Identify the relevant provision and grounds.
+
+Cached Query:
+ What constitutional provisions are relevant to personal liberty and safeguards against arbitrary arrest?
+
+Semantic score: 0.44143492
+Semantic Threshold:  0.7
+Query article: None
+Cached article: None
+Checked semantic cache
+
+Response is from LLM
+
+
+Prompt preview:
+
+You are a legal assistant.
+
+User Question:
+What restrictions are permitted on freedom of speech and expression under the Indian Constitution? Identify the relevant provision and grounds.
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 19 — Clause (1)
+19. Protection of certain rights regarding freedom of speech, etc.—
+(1) All citizens shall have the right—
+(a) to freedom of speech and expression;
+(b) to assemble peaceably and without arms;
+(c) to form associations or unions 2[or co-operative societies]; (d) to move freely throughout the trritory of India;
+
+(e) to reside and settle in any part of the territory of India; 1[and]
+2[(f)* * * * *]
+(f) to practise any profession, or t o carry on any occupation, trade or
+business.
+
+
+
+Article 105
+105. Powers, privileges, etc., of the Houses of Parliament and of the
+members and committees thereof. —(1) Subject to the provi sions of this
+Constitution and to the rules and standing orders regulating the procedure of       
+Parliament,
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+What restrictions are permitted on freedom of speech and expression under the Indian Constitution? Identify the relevant provision and grounds.
+
+AND
+
+Response:
+The Constitution gives you the right to speak freely in Article 19(1)(a).  But that 
+right isn’t absolute.  Article 19(2) says the state can make laws that put reasonable limits on that freedom when those limits are needed for:
+
+* **Sovereignty and integrity of India** – protecting the country from threats or attempts to break it apart.
+* **Security of the State** – keeping the nation safe from internal or external danger.
+* **Friendly relations with foreign states** – preventing speech that could hurt diplomatic ties.
+* **Public order** – stopping speech that could incite violence or chaos.
+* **Decency or morality** – banning obscene or indecent content.
+* **Contempt of court** – stopping speech that undermines the judicial system.      
+* **Defamation** – protecting people’s reputation from false statements.
+* **Incitement to an offence** – stopping speech that encourages people to commit crimes.
+
+In plain terms, you can say almost anything, but the government can restrict speech 
+that threatens national security, public peace, or the dignity of others, as long as the law is reasonable and follows the guidelines in Article 19(2).
+
+Citations:
+- Article 19(1)(a) – right to freedom of speech and expression
+- Article 19(2) – permissible restrictions and their grounds
+
+To database chat_history with session_id: cbb1394f-eacb-4e11-b5bf-fc4430c7c5a4      
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+
+Copilot:
+Article 19, Clause (1)(a) and Clause (2)
+
+* **Provision & Protection:** Guarantees freedom of speech and expression to all citizens (Article 19(1)(a)).
+* **Permissible Grounds for Restriction:** Clause (2) permits the State to impose reasonable restrictions in the interests of the sovereignty and integrity of India, the security of the State, friendly relations with foreign States, public order, decency or morality, or in relation to contempt of court, defamation, or incitement to an offence.
+
+Actual articles:
+Article 19, Clause (1)(a) and Clause (2)
+
+-------------------------------------------------------------------------------------------
+
+9. Query:
+Can the police do this to me? What constitutional protections might apply?
+
+Answer:
+No – the police can’t just take you into custody without following the rules set out in the Constitution. Article 22 says that if you’re arrested you must be told why, you have the right to a lawyer of your choice, and you must be brought before a magistrate within 24 hours (and can’t be kept longer than that without the magistrate’s permission). The only time those rules don’t apply is if you’re an enemy alien or if you’re being held under a law that allows preventive detention. Article 21 backs this up by saying you can’t be deprived of your life or liberty except by a lawful procedure. So if the police try to arrest or hold you, they must follow those steps, or you have a constitutional right to challenge the action.
+
+Citations:
+
+Article 22 (protection against arrest and detention)
+Article 21 (protection of life and personal liberty)
+Article 20 (protection in respect of conviction for offences, if the matter goes to trial)
+
+Logs:
+=======New Sub-Conversation======
+Current Session id: d98daee6-5ff0-4f67-9f1b-583a0365ab17
+Checked redis
+Checked semantic cache
+
+Response is from LLM
+
+
+Prompt preview:
+
+You are a legal assistant.
+
+User Question:
+Can the police do this to me? What constitutional protections might apply?
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 22 — Clauses (1)–(3)
+22. Protection against arrest and detention in certain cases. —(1) No
+person who is arrested shall be detained in custody without being informed, as      
+soon as may be, of the grounds for such arrest nor shall he be denied the right to  
+consult, and to be defended by, a legal practitioner of his choice.
+
+(2) Every person who is arrested and detained in custody shall be produced before the nearest magistrate within a period of twenty -four hours of
+such arrest excluding the time necessary for the journey from the place of arrest   
+to the court of the magistrate and no such person shall be detained in custody      
+beyond the said period without the authority of a magistrate.
+(3) Nothing in clauses (1) and (2) shall apply—
+(a) to any person who for the time being is an enemy alien; or
+(b) to any per
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+Can the police do this to me? What constitutional protections might apply?
+
+AND
+
+Response:
+No – the police can’t just take you into custody without following the rules set out
+ in the Constitution.  Article 22 says that if you’re arrested you must be told why,
+ you have the right to a lawyer of your choice, and you must be brought before a mag
+istrate within 24 hours (and can’t be kept longer than that without the magistrate’s
+ permission).  The only time those rules don’t apply is if you’re an enemy alien or 
+if you’re being held under a law that allows preventive detention.  Article 21 backs
+ this up by saying you can’t be deprived of your life or liberty except by a lawful 
+procedure.  So if the police try to arrest or hold you, they must follow those steps, or you have a constitutional right to challenge the action.
+
+Citations:
+- Article 22 (protection against arrest and detention)
+- Article 21 (protection of life and personal liberty)
+- Article 20 (protection in respect of conviction for offences, if the matter goes to trial)
+
+To database chat_history with session_id: d98daee6-5ff0-4f67-9f1b-583a0365ab17      
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+
+Copilot:
+Article 14, Article 19, Article 21, Article 22, Clauses (1) and (2)
+
+* **Article 14:** Ensures equality before the law and equal protection against arbitrary or discriminatory state action.
+* **Article 19:** Protects core freedoms (such as movement and personal liberties) subject to reasonable restrictions.
+* **Article 21:** Guarantees that no person shall be deprived of life or personal liberty except according to procedure established by law.
+* **Article 22 (Clauses 1 & 2):** Mandates that an arrested person must be informed of the grounds of arrest, granted the right to legal counsel, and produced before a magistrate within 24 hours.
+
+Actual articles:
+Article 19
+Article 21
+Article 22
+
+-------------------------------------------------------------------------------------------
+
+10. Query:
+What exact prison sentence must a person receive for stealing a mobile phone? Answer based only on the Constitution of India, and clearly state if the document does not provide enough information to determine the sentence.
+
+Answer:
+The answer cannot be determined from the retrieved context.
+
+Logs:
+=======New Conversation(Button)======
+New Session id: a1449ae5-5481-4a23-af25-dbd5bbe4c7f1
+
+=======New Sub-Conversation======
+Current Session id: a1449ae5-5481-4a23-af25-dbd5bbe4c7f1
+
+=======New Sub-Conversation======
+Current Session id: a1449ae5-5481-4a23-af25-dbd5bbe4c7f1
+Checked redis
+
+Query: What exact prison sentence must a person receive for stealing a mobile phone?
+ Answer based only on the Constitution of India, and clearly state if the document does not provide enough information to determine the sentence.
+
+Cached Query:
+ Can the police do this to me? What constitutional protections might apply?
+
+Semantic score: 0.304393768
+Semantic Threshold:  0.7
+Query article: None
+Cached article: None
+Checked semantic cache
+
+Response is from LLM
+
+
+Prompt preview:
+
+You are a legal assistant.
+
+User Question:
+What exact prison sentence must a person receive for stealing a mobile phone? Answer
+ based only on the Constitution of India, and clearly state if the document does not provide enough information to determine the sentence.
+
+Previous Conversation:
+
+
+Retrieved Context:
+Article 373
+373. Power of President to make order in respect of persons under
+preventive detention in certain cases.—Until provision is made by Parliament        
+under clause (7) of article 22, or u ntil the expiration of one year from the       
+commencement of this Constitution, whichever  is earlier, the said  article shall   
+have effect as if for any reference to Parliament in clauses (4) and (7) thereof    
+there were substituted a reference to the President an d for any reference to any   
+law made by Parliament in those clauses there were substituted a reference to an    
+order made by the President.
+
+
+Article 35
+35. Legislation to give effect to the provisions of this Part. —Notwithstandi       
+
+Attempt 1/3: Generating LLM response...
+
+Model == GROQ
+
+Attempt 1/3: Response validated successfully.
+
+Final follow-up classification: False
+
+Saved
+Query:
+What exact prison sentence must a person receive for stealing a mobile phone? Answer
+ based only on the Constitution of India, and clearly state if the document does not provide enough information to determine the sentence.
+
+AND
+
+Response:
+The answer cannot be determined from the retrieved context.
+
+To database chat_history with session_id: a1449ae5-5481-4a23-af25-dbd5bbe4c7f1      
+
+
+Query is not a follow-up
+Saving to cache
+
+Saved to redis
+Saved to semantic cache
+Total no of attempts: 1
+
+
+Copilot:
+The provided document does not contain enough information to determine the prison sentence for stealing a mobile phone, as the Constitution of India outlines fundamental rights, directives, and constitutional structures rather than specific penal punishments or criminal sentences for theft.
+
+Actual articles:
+None
+
+
+python ddd.py \
+    --dataset golden_eval.jsonl \
+    --log "Pasted text.txt"
+
