@@ -1,7 +1,0 @@
-﻿metric,mean_score,evaluated_runs
-hallucination_rate,4.55,44
-hallucination_detections,2,44
-correctness,83.3,47
-relevance,89.57,47
-faithfulness,91.7,47
-context_utilization,90.32,47

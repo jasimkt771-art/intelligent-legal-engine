@@ -1,5 +1,0 @@
-configuration,queries_scored,mean_recall_at_5,mean_recall_at_10,mean_precision_at_5,mean_precision_at_10,mean_mrr_at_10,perfect_recall_at_5_queries,perfect_recall_at_10_queries,mean_retrieval_latency_seconds,mean_rerank_latency_seconds,mean_total_latency_seconds
-dense_only,45,83.0,86.54,49.33,38.44,89.07,0,0,1.57,0.0,1.57
-sparse_only,45,82.81,89.41,48.44,35.33,85.72,0,0,1.49,0.0,1.49
-hybrid_only,45,85.48,90.52,53.78,42.0,90.28,0,0,1.47,0.0,1.47
-hybrid_reranked,45,86.56,90.98,55.56,44.67,92.22,0,0,1.48,0.88,2.36
