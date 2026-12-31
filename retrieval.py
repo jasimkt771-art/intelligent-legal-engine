@@ -3,6 +3,8 @@ from pinecone_text.sparse import BM25Encoder
 from pinecone import Pinecone
 import cohere
 import cache
+from pinecone_text.sparse import BM25Encoder
+from embeddings import get_embedding_model
 
 from config import PINECONE_API_KEY, PINECONE_INDEX_NAME1, COHERE_API_KEY
 
@@ -23,7 +25,7 @@ def initialize_models():
 
     try:
         if model is None:
-            model = SentenceTransformer("all-MiniLM-L6-v2")
+            model = get_embedding_model()
 
         if bm25 is None:
             bm25 = BM25Encoder()
@@ -185,29 +187,3 @@ def get_context(query):
     except Exception as e:
         print(f"Error getting context(get_context[retrieval.py]): \n{e}")
         raise
-
-
-def main():
-    try:
-        while True:
-            query = input("\nEnter your query (or type 'exit'): ")
-
-            if query.lower() == "exit":
-                print("Goodbye!")
-                break
-
-            contexts = get_context(query)
-
-            print(f"\nReturned {len(contexts)} contexts.\n")
-
-            for i, context in enumerate(contexts, start=1):
-                print(f"Context {i}:")
-                print(context[:100])
-                print("-" * 50)
-
-    except Exception as e:
-        print(f"Retrieval failed: \n{e}")
-
-
-if __name__ == "__main__":
-    main()

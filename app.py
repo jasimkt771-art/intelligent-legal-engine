@@ -75,6 +75,8 @@ def load_chat_history(session_id):
         )
         raise
 
+    return len(history)
+
 
 def build_retrieval_query(query, history):
     """
@@ -114,11 +116,11 @@ def build_retrieval_query(query, history):
     recent_history = "\n\n".join(recent_messages)
 
     retrieval_query = f"""
-Recent Conversation (up to 3 exchanges):
-{recent_history}
-
 Current User Question:
 {query}
+
+Recent Conversation (up to 3 exchanges):
+{recent_history}
     """.strip()
 
     print("\n==== Current Retrieval Query ====\n\n", retrieval_query)
@@ -126,7 +128,7 @@ Current User Question:
     return retrieval_query
 
 
-def process_query(query, session_id, redis_client, cache_index):
+def process_query(query, session_id, redis_client, cache_index, has_history):
     """
     Process a legal question through cache, memory, retrieval,
     and LLM generation.
@@ -139,7 +141,8 @@ def process_query(query, session_id, redis_client, cache_index):
             raise TypeError("Session ID must be a string.")
 
         # First, check whether a similar answer is already cached.
-        response = check_cache(redis_client, cache_index, query)
+        if not has_history:
+            response = check_cache(redis_client, cache_index, query)
 
         if response:
             print(
@@ -152,8 +155,10 @@ def process_query(query, session_id, redis_client, cache_index):
 
             return response
 
-        # Retrieve conversation history for the LLM.
-        history = get_memory(session_id)
+        # Load history only if the chat has any.
+        history = ""
+        if has_history:
+            history = get_memory(session_id)
 
         retrieval_query = build_retrieval_query(query, history)
 
@@ -164,7 +169,7 @@ def process_query(query, session_id, redis_client, cache_index):
 
         # Generate the answer and follow-up classification.
         llm_result, attempts = generate_response(
-            retrieval_query,
+            query,
             contexts,
             history,
         )
@@ -186,7 +191,10 @@ def process_query(query, session_id, redis_client, cache_index):
 
         # Cache only independent questions.
         # Cache failure must not prevent displaying the generated answer.
-        if not is_follow_up:
+        REFUSAL = "The answer cannot be determined from the retrieved context."
+        real_answer = response != REFUSAL
+
+        if not has_history and real_answer:
             try:
                 print("\nQuery is not a follow-up. Saving to cache.\n")
 
@@ -315,7 +323,8 @@ def render_chat_application(user):
     print("Current Session ID:", session_id)
 
     # Display previous messages from this conversation.
-    load_chat_history(session_id)
+    turn_count = load_chat_history(session_id)
+    has_history = turn_count > 0
 
     query = st.chat_input("Ask a legal question...")
 
@@ -329,6 +338,7 @@ def render_chat_application(user):
                 session_id,
                 redis_client,
                 cache_index,
+                has_history
             )
 
         except Exception as e:

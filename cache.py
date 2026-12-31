@@ -11,15 +11,17 @@ from config import (
     PINECONE_API_KEY,
     PINECONE_INDEX_NAME2,
     SEMANTIC_CACHE_THRESHOLD,
-    REDIS_CACHE_TTL,
-    REDIS_LOCAL_HOST,
+    REDIS_CACHE_TTL
 )
+from embeddings import get_embedding_model
 import re
 
 # Handles exact and semantic response caching.
 # Uses Redis for exact matches and Pinecone for semantically similar queries.
 
 # Exact cache uses Redis; semantic cache uses a separate Pinecone index.
+
+# Reuse models and service connections across queries.
 embedding_model = None
 redis_client = None
 semantic_cache_index = None
@@ -30,14 +32,17 @@ def connect_to_redis():
 
     try:
         if redis_client is None:
-            redis_client = redis.Redis(
-                host=REDIS_LOCAL_HOST,
+            client = redis.Redis(
+                host=REDIS_HOST,
                 port=REDIS_PORT,
                 db=REDIS_DB,
                 username=REDIS_USERNAME,
                 password=REDIS_PASSWORD,
                 decode_responses=True,
+                socket_connect_timeout=2    # stop waiting after 2 seconds
             )
+            client.ping()       # tries a real connection now; raises an error if it fails
+            redis_client = client       # saved only if the ping worked
 
         return redis_client
 
@@ -88,11 +93,11 @@ def embed_query(query):
             raise ValueError("Query must be a non-empty string.")
 
         if embedding_model is None:
-            embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+            embedding_model = get_embedding_model()
 
-        embedding = embedding_model.encode(query)
+        embedding = embedding_model.encode(query).tolist()
 
-        return embedding.tolist()
+        return embedding
 
     except Exception as e:
         print(f"Error embedding query(embed_query[cache.py]):\n{e}")
@@ -132,7 +137,7 @@ def extract_article_numbers(query):
             raise TypeError("Query must be a string.")
 
         matches = re.findall(
-            r"\bArticles?\s+(\d+[A-Za-z]*)\b",
+            r"\bArticle\s+(\d+[A-Za-z]*)\b",
             query,
             re.IGNORECASE
         )
@@ -187,8 +192,7 @@ def check_semantic_cache(cache_index, query):
             print("Query articles:", query_articles)
             print("Cached articles:", cached_articles)
 
-            # If either query mentions Articles, require both queries
-            # to mention exactly the same set of Articles.
+            # Requires both queries to mention exactly the same set of Articles.
             if query_articles != cached_articles and (
                 query_articles or cached_articles
             ):
@@ -369,23 +373,3 @@ def clear_cache(redis_client, cache_index):
         else:
             print(f"Error clearing semantic cache(clear_cache[cache.py]): \n{e}")
             raise
-
-
-def main():
-    redis_client = connect_to_redis()
-    cache_index = connect_to_semantic_cache()
-
-    clear_cache(redis_client, cache_index)
-
-    query = "What is Article 21?"
-
-    response = check_semantic_cache(cache_index, query)
-
-    save_to_cache(redis_client, cache_index, query, response)
-
-    print("\nChecking cache:")
-    print(check_cache(redis_client, cache_index, query))
-
-
-if __name__ == "__main__":
-    main()

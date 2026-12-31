@@ -19,12 +19,27 @@ from config import (
 # Handles LLM response generation.
 # Supports Ollama for local development, Groq as the primary production provider, and Gemini as a fallback.
 
+# Reuse models and service connections across queries.
 
-# Gemini client
-client = genai.Client(api_key=GEMINI_API_KEY)
+# Empty slots; nothing is created at import
+gemini_client = None
+groq_client = None
 
-# Groq client
-groq_client = Groq(api_key=GROQ_API_KEY)
+def get_gemini_client():
+    global gemini_client
+    if gemini_client is None:            # create on first use only
+        if not GEMINI_API_KEY:            # a clear error beats a vague library exception
+            raise RuntimeError("GEMINI_API_KEY is not set.")
+        _gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+    return gemini_client                 # later calls reuse the same client
+
+def get_groq_client():
+    global groq_client
+    if groq_client is None:
+        if not GROQ_API_KEY:
+            raise RuntimeError("GROQ_API_KEY is not set.")
+        groq_client = Groq(api_key=GROQ_API_KEY)
+    return groq_client
 
 
 def build_prompt(query, contexts, history):
@@ -130,22 +145,6 @@ Required structure:
         raise
 
 
-def print_prompt_preview(query, contexts, history, max_chars=100):
-    print("\n========== PROMPT PREVIEW ==========\n")
-    print(f"User Question:\n{query}\n")
-    print(f"Previous Conversation:\n{history}\n")
-    print("Retrieved Context (truncated for display):")
-
-    for i, ctx in enumerate(contexts, start=1):
-        print(f"{ctx[:max_chars]}{'...' if len(ctx) > max_chars else ''}")
-        print()
-
-    print("(Full context was sent to the LLM.)")
-    print("Answer: ")
-
-
-
-
 def generate_groq_response(prompt):
     try:
         print("\nModel == GROQ\n")
@@ -162,7 +161,7 @@ Groq-Specific Instructions:
 """
         )
 
-        response = groq_client.chat.completions.create(
+        response = get_groq_client().chat.completions.create(
             model=GROQ_MODEL,
             messages=[
                 {"role": "user", "content": groq_prompt}
@@ -224,7 +223,7 @@ Gemini-Specific Instructions:
 """
         )
 
-        response = client.models.generate_content(
+        response = get_gemini_client().models.generate_content(
             model=GEMINI_MODEL,
             contents=gemini_prompt,
             config={
@@ -337,6 +336,7 @@ An empty response is treated as a failure, not a legitimate result.
 
 
 def parse_llm_response(raw_response):
+# Converts LLM json response to dictionary
     try:
         if not isinstance(raw_response, str):
             raise TypeError("LLM response must be a string.")
@@ -385,8 +385,6 @@ def parse_llm_response(raw_response):
         raise
 
 
-
-
 def generate_response(query, contexts, history):
     """
     Generate and validate an LLM response.
@@ -409,8 +407,6 @@ def generate_response(query, contexts, history):
         prompt = build_prompt(query, contexts, history)
 
         current_prompt = prompt
-
-        print("\nPrompt preview:\n", prompt[:1000])
 
         for attempt in range(1, max_attempts + 1):
             print(
