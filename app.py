@@ -140,6 +140,8 @@ def process_query(query, session_id, redis_client, cache_index, has_history):
         if not isinstance(session_id, str):
             raise TypeError("Session ID must be a string.")
 
+        response = None
+
         # First, check whether a similar answer is already cached.
         if not has_history:
             response = check_cache(redis_client, cache_index, query)

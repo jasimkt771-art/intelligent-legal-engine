@@ -1,8 +1,5 @@
-from sentence_transformers import SentenceTransformer
-from pinecone_text.sparse import BM25Encoder
 from pinecone import Pinecone
 import cohere
-import cache
 from pinecone_text.sparse import BM25Encoder
 from embeddings import get_embedding_model
 
@@ -14,7 +11,7 @@ from config import PINECONE_API_KEY, PINECONE_INDEX_NAME1, COHERE_API_KEY
 
 
 # Reuse models and service connections across queries.
-model = cache.embedding_model
+model = None
 bm25 = None
 pinecone_index = None
 cohere_client = None

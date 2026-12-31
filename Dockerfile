@@ -14,6 +14,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 COPY auth.py .
 COPY cache.py .
+COPY embeddings.py .
 COPY config.py .
 COPY llm.py .
 COPY memory.py .
