@@ -22,12 +22,11 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 
-REDIS_HOST = os.getenv("REDIS_HOST")
-REDIS_LOCAL_HOST = "localhost"
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
 REDIS_DB = int(os.getenv("REDIS_DB", "0"))
-REDIS_USERNAME = os.getenv("REDIS_USERNAME")
-REDIS_PASSWORD = os.getenv("REDIS_PASSWORD")
+REDIS_USERNAME = os.getenv("REDIS_USERNAME") or None
+REDIS_PASSWORD = os.getenv("REDIS_PASSWORD") or None
 
 
 # =========================
@@ -37,6 +36,11 @@ REDIS_PASSWORD = os.getenv("REDIS_PASSWORD")
 PINECONE_INDEX_NAME1 = "legal-engine"
 PINECONE_INDEX_NAME2 = "semantic-cache"
 
+# =========================
+# Embedding Model
+# =========================
+
+EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 # =========================
 # Cache Configuration
@@ -57,5 +61,5 @@ GROQ = "groq"
 LLM_PROVIDER = GROQ
 
 GEMINI_MODEL = "gemini-3.8-flash"
-OLLAMA_MODEL = "llama3.2:3b"
+OLLAMA_MODEL = "qwen3:0.6b"
 GROQ_MODEL = "openai/gpt-oss-20b"
